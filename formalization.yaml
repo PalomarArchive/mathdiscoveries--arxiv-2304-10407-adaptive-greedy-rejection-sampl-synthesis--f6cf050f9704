@@ -18,12 +18,12 @@ sources:
   - title: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+    id: "https://doi.org/10.5281/zenodo.25517408"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25517408"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of arXiv:2304.10407v1 for 1D exact-mass Gaussian AGRS and establishing the multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and four-term excess decomposition. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of arXiv:2304.10407v1 for 1D exact-mass Gaussian AGRS and establishing the multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and four-term excess decomposition. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis."
   - title: "Adaptive Greedy Rejection Sampling"
     authors:
       - "Gergely Flamich"
