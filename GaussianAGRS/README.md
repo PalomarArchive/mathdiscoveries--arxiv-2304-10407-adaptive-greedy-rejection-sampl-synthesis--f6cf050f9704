@@ -23,8 +23,9 @@ holds 8 `sorry` specification stubs checked against `Solution.lean` via
   increasing, strictly convex with `ψ'' > 0` on `(0, r_{μ₁}^*)`), strict
   centered monotonicity and strict radial superlevel-mass monotonicity
   `u_k^{μ₂} < u_k^{μ₁} ≤ w_k` in every `d ≥ 1`, explicit nested spherical
-  equal-mass bounds `Bball` in every `d ≥ 1`, explicit 1D midpoint shifted-CDF
-  equal-mass nested bounds `Bcdf`, and exact almost-sure termination, survival
+  equal-mass bounds `Bball` in every `d ≥ 1`, existence of 1D shifted-CDF
+  equal-mass nested bounds `Bcdf` (realized in `GaussianAGRS/RadialMonotonicity.lean`
+  via the midpoint offset construction), and exact almost-sure termination, survival
   identity, and exact sampling `X_K ~ Q_μ` for every valid covering equal-mass
   bound sequence `B`.
 - **`GaussianAGRS.theorem_2_contraction_and_slope` (C2):** Exact centered
@@ -47,8 +48,10 @@ holds 8 `sorry` specification stubs checked against `Solution.lean` via
 - **`GaussianAGRS.theorem_4_entropy_and_excess_decomposition` (C4):** Uniform
   two-sided `L¹` concentration around `J(t)` (`< 6` below, `< ‖μ‖²/((σ²+ρ²) ln 3) + 5.6`
   above, prior-averaged `< 12.6`), uniform marginal index entropy bound
-  `sup H[K] < 4.3` nats, exact four-term pointwise and prior-averaged coding-cost
-  excess decomposition in every dimension `d ≥ 1` with full summability,
+  `sup H[K] < 4.3` nats, exact three-term fixed-mean (subtracting pointwise KL
+  divergence `D_KL[Q_μ ‖ P]`) and four-term Gaussian-prior (subtracting channel
+  mutual information `I[X; μ]` and adding `I(K; μ)`) coding-cost excess
+  decompositions in every dimension `d ≥ 1` with full summability,
   integrability, nonnegativity, and strict positivity of the survival and
   acceptance excesses, and sharpened 1D ideal bound-mass cost enclosures
   `(-2.2, +5.5)` and combined `(0, +9.8)` around `I₁`.
@@ -77,7 +80,7 @@ holds 8 `sorry` specification stubs checked against `Solution.lean` via
 - `GaussianAGRS/Contraction.lean` — Centered radial recursion, strict `d/(d+2)` contraction, exponential mass upper bound, positive limit `C_* > 0`, and proof of `C2(1)`.
 - `GaussianAGRS/AlgorithmCore.lean` — Exact infinite-product stopping-time and output-law coupling (`C1(5)`), global affine runtime upper bound (`C2(2)`), second central moment of `ln r_μ`, Chebyshev lower bound, and sharp large-shift slope (`C2(3)`).
 - `GaussianAGRS/IteratedLog.lean` — 1D rescaled radius recursion and quadratic lower bound, `log*` bounds (`C3(1)`), geometric-uniform stopping-time coupling, rational log certificates, pointwise and prior-averaged iterated-log laws (`C3(2)–(3)`), ratio classification, and small-KL `t → 1⁻` limit (`C3(4)`).
-- `GaussianAGRS/EntropyExcess.lean` — Maximum-entropy geometric bound, uniform `L¹` concentration (`C4(1)`), uniform `sup H[K] < 4.3` (`C4(2)`), exact four-term pointwise and prior-averaged excess decomposition in all `d ≥ 1` (`C4(3)`), and sharpened 1D ideal bound-mass cost enclosures (`C4(4)`).
+- `GaussianAGRS/EntropyExcess.lean` — Maximum-entropy geometric bound, uniform `L¹` concentration (`C4(1)`), uniform `sup H[K] < 4.3` (`C4(2)`), exact three-term fixed-mean (pointwise KL) and four-term Gaussian-prior (channel mutual information plus `I(K; μ)`) excess decompositions in all `d ≥ 1` (`C4(3)`), and sharpened 1D ideal bound-mass cost enclosures (`C4(4)`).
 - `GaussianAGRS/Main.lean` — Public exports of the eight compared theorems and lemmas.
 - `GaussianAGRS/Sanity.lean` — Named affirmative and negative tests covering all 66 domain definitions and hypothesis-satisfiability witnesses for `C1`–`C4` and `L5`–`L8`.
 - `GaussianAGRS/Verify.lean` — `#check` and `#print axioms` verification harness covering explicitly listed declarations in `GaussianAGRS`.

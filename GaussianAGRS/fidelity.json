@@ -7,7 +7,7 @@
     "specification_definitions": 66,
     "compared_theorems": 8,
     "supporting": 333,
-    "note": "Verify.lean queries 341 named results including the eight compared statements and 333 other supporting results. Four private RadialIntegral helpers have no standalone axiom queries. The ledger includes four main claims and four supporting claims among the eight comparisons. The 66 source definitions are distinct from the 73 comparator definition entries and the 107 entries on the trusted definition surface. Kernel evidence comes from the staged receipt."
+    "note": "Verify.lean queries 341 named results including the eight compared statements and 333 other supporting results. Four private RadialIntegral helpers have no standalone axiom queries. The ledger includes four main claims and four supporting claims among the eight comparisons. The 66 source definitions are distinct from the 73 definition entries recorded in the package-local specification comparison in receipt.json (whereas comparator.json selects eight theorems and zero standalone definitions) and the 107 entries on the trusted definition surface. Kernel evidence comes from the staged receipt."
   },
   "claims": [
     {
