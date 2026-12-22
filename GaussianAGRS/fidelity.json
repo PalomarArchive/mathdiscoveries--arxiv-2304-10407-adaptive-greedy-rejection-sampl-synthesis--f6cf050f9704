@@ -1,0 +1,1157 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "cf35a3f09af1aee1090c102d2a8d7f4a09392aabab7549884a8a6cd8f4df49e4",
+  "discipline": "info-coding",
+  "scope": {
+    "axiom_reports": 341,
+    "specification_definitions": 66,
+    "compared_theorems": 8,
+    "supporting": 333,
+    "note": "Verify.lean queries 341 named results including the eight compared statements and 333 other supporting results. Four private RadialIntegral helpers have no standalone axiom queries. The ledger includes four main claims and four supporting claims among the eight comparisons. The 66 source definitions are distinct from the 73 comparator definition entries and the 107 entries on the trusted definition surface. Kernel evidence comes from the staged receipt."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "informal_statement": "For every integer `d ≥ 1` and reals `σ > 0`, `ρ > 0`: (1) for every `μ₁, μ₂ ∈ ℝ^d` with `‖μ₁‖ < ‖μ₂‖`, the rearrangement transfer map `ψ_{μ₂, μ₁} = r_{μ₂}^↓ ∘ (r_{μ₁}^↓)⁻¹` is `C^∞`, strictly increasing, and strictly convex (`ψ'' > 0`) on `(0, r_{μ₁}^*)`; (2) the centered reference sequence satisfies `0 = L_0^0 < L_1^0 < L_2^0 < ⋯ < r_0^*`, `1 = w_0 > w_1 > w_2 > ⋯ > 0`, `S_{k+1}^0 > 0`, and for every `k ≥ 1` and `‖μ₁‖ < ‖μ₂‖`, `0 < L_k^μ < r_μ^*`, `S_{k+1}^μ > 0`, and `0 < P(H_k^{μ₂}) < P(H_k^{μ₁}) ≤ P(H_k^0) = w_k`; (3) explicit strictly nested equal-mass spherical bounds `B_k^{ball}(μ)` exist for all `μ ∈ ℝ^d` with continuous radii `R̃_k(μ) > 0`, covering `H_{k-1}^μ ⊆ B_k^{ball}(μ)` (strictly for `k ≥ 2`, `μ ≠ 0`), and Borel-measurable in `(μ, x)`; (4) when `d = 1`, explicit continuous offsets `c_k(μ)` (`c_1(μ) = 0`, `c_k(0) = 0`, `c_k(μ) + Φ_P(H_{k-1}^0) ⊂ (0, 1)` for `k ≥ 2`) define nested covering Borel-measurable equal-mass shifted-CDF bounds `B_k^{cdf}(μ) = Φ_P⁻¹(c_k(μ) + Φ_P(H_{k-1}^0))`; and (5) for every `d ≥ 1`, `μ ∈ ℝ^d`, and any covering equal-mass Borel sequence `(B_k)_{k ≥ 1}`, Algorithm 1 under fresh independent product draws terminates almost surely (`P[K < ∞] = 1`), satisfies `P[K ≥ k] = S_k^μ` for all `k ≥ 1`, and outputs `X_K ~ Q_μ`.",
+      "lean_theorem": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "lean_statement_sha256": "b06ac406dfece1c247be388a98371f136663538b32fa9079090fb4d767cfecfa",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_1_rearrangement_and_correctness"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "informal_statement": "For every `d ≥ 1`, `σ > 0`, `ρ > 0`, with `γ_d = (d/2) ln(1 + 2/d)` and `M_d = (d/2)^{d/2} / Γ(d/2 + 1)`: (1) `H_k^0 = B(0, s_P R_k)` satisfies `R_1^2 = (d/λ) ln(1 + λ) < d`, `R_{k+1}^2 < (d/(d+2)) R_k^2`, `w_k < M_d (ln(1+λ)/λ)^{d/2} e^{-γ_d (k-1)} < M_d e^{-γ_d (k-1)}` for all `k ≥ 1`, and `lim_{k → ∞} e^{γ_d k} w_k = C_*(d, λ) ∈ (0, ∞)`; (2) for every `μ ∈ ℝ^d` and any covering equal-mass sequence `(B_k)`, `E[K | μ] ≤ (1/γ_d) D_KL[Q_μ ‖ P] + 3 + (1 + e^{-1} + ln^+ M_d)/γ_d`, specializing at `d = 1` to `E[K | μ] ≤ (2/ln 3) D_KL[Q_μ ‖ P] + 3 + 2(1 + e^{-1})/ln 3` (yielding both a uniform multiple `C(D_0)` on `{D_KL ≥ D_0}` and a fixed-scale multiple `C_{σ,ρ}` for all `μ ∈ ℝ`); and (3) for fixed `d ≥ 1`, `σ > 0`, `ρ > 0`, `lim_{‖μ‖ → ∞} E[K | μ] / D_KL[Q_μ ‖ P] = 1/γ_d`, which strictly decreases from `2/ln 3` at `d = 1` to `1` as `d → ∞`.",
+      "lean_theorem": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "lean_statement_sha256": "cac8a48b0cfb35994f2c06beb5c4339053c25448f22afe77acdbf76351e627a1",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_2_contraction_and_slope"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "informal_statement": "When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and any covering equal-mass sequence `(B_k)`, with `t = ρ / √(σ² + ρ²)`, `m = μ / √(σ² + ρ²)`, `I = ln(1/t)`, and `J(t) = min{j ≥ 1 : R_j ≤ 2t}`: (1) `log*(1/t) - 2 ≤ J(t) ≤ log*(1/t) + 1`; (2) `K` is integrable under `agrsLaw` and `log*(1/t) + m²/ln 3 - 16 < E[K | μ] < log*(1/t) + m²/ln 3 + 7`; (3) under `μ ~ N(0, σ²)` with any Borel-measurable covering equal-mass family, `μ ↦ E[K | μ]` is integrable under `priorMeasure` and `log*(e^{I[X;μ]}) - 16 < E_μ[E[K | μ]] < log*(e^{I[X;μ]}) + 8`; and (4) along any parameter sequence with `D_KL[Q_{μ_n} ‖ P_n] → ∞` and `m_n² / (2 ln(1/t_n)) → θ ∈ [0, ∞]`, `E[K | μ_n] / D_KL[Q_{μ_n} ‖ P_n] → (2/ln 3) · θ/(1 + θ)` (with `1` at `θ = ∞`), whereas as `t ↑ 1` at `μ = 0`, `(E[K | 0] - 1) / D_KL[Q_0 ‖ P] ≥ S_2^0 / D_KL[Q_0 ‖ P] ~ √(2/(π e)) (1 - t)⁻¹ → +∞`, ruling out any uniform bound `E[K | μ] ≤ 1 + C D_KL[Q_μ ‖ P]`.",
+      "lean_theorem": "GaussianAGRS.theorem_3_iterated_log_law",
+      "lean_statement_sha256": "0cd8ecd93103456c1d02ba94b359967cce88ae4f531978b183384f8efc1329ea",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "informal_statement": "(1) When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and covering equal-mass `(B_k)`, `(J(t) - K)_+` and `(K - J(t))_+` are integrable with `E[(J(t) - K)_+ | μ] < 6` and `E[(K - J(t))_+ | μ] < m²/ln 3 + 5.6`, and under `μ ~ N(0, σ²)` with Borel-measurable covering equal-mass bounds, `|K - J(t)|` is pointwise integrable under `agrsLaw`, `μ ↦ E[|K - J(t)| | μ]` is integrable under `priorMeasure`, and `E_μ[E[|K - J(t)| | μ]] < 12.6`; (2) when `d = 1`, the marginal Shannon entropy satisfies `sup_{σ > 0, ρ > 0} H[K] < 4.3` nats; (3) for every `d ≥ 1`, `σ > 0`, `ρ > 0`: at each fixed `μ₀ ∈ ℝ^d`, `p_k(μ₀) > 0` for all `k ≥ 1`, almost surely `r_{μ₀}(X_K) > L_{K-1}^{μ₀}`, `X_K ∈ B_K`, `S_K^{μ₀} ∈ (0, 1]`, `β_K^{μ₀}(X_K) ∈ (0, 1]`, all terms are finite and nonnegative (last two strictly positive), and `H[K | μ = μ₀] + E[-ln P(B_K) | μ = μ₀] - D_KL[Q_{μ₀} ‖ P] = I(X_K; K | μ = μ₀) + E[-ln S_K^{μ₀} | μ = μ₀] + E[-ln β_K^{μ₀}(X_K) | μ = μ₀] > 0`; and under `μ ~ N(0, σ² I_d)` with Borel-measurable covering equal-mass bounds, all four excess terms are finite and nonnegative (last two strictly positive) and `H[K] + E[-ln P(B_K)] - I[X; μ] = I(K; μ) + I(X_K; K | μ) + E[-ln S_K^μ] + E[-ln β_K^μ(X_K)] > 0`; and (4) when `d = 1`, `D_KL[Q_μ ‖ P] - 2.2 < E[-ln P(B_K) | μ] < D_KL[Q_μ ‖ P] + 5.5`, `I[X; μ] - 2.2 < E_μ[-ln P(B_K)] < I[X; μ] + 5.5`, and `I[X; μ] < H[K] + E_μ[-ln P(B_K)] < I[X; μ] + 9.8` for all `σ > 0`, `ρ > 0`.",
+      "lean_theorem": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "lean_statement_sha256": "445912d5d4698f568a53a094534fdf6074ce23a64c549b40e02761a849a0c4a6",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "id": "L5",
+      "claim_id": "L5",
+      "informal_statement": "For every integer `d ≥ 1`: (1) the spherical MGF `M_d` satisfies `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)` for all `z > 0`; (2) `w(x) = x · f₂(x) / f₁(x)` satisfies `w(0) = 0`, `w(z²) = z M_d'(z) / M_d(z)`, real-analyticity of `f₂ / f₁` on `[0, ∞)` with value `1/d` at `0`, `w'(0) = 1/d`, `w''(0) = -2/(d²(d + 2))`, and the Riccati ODE `2 x w'(x) = x - (d - 2) w(x) - w(x)²` for all `x ≥ 0`; and (3) `w(x) > 0`, `w'(x) > 0`, and `w''(x) < 0` for all `x > 0`.",
+      "lean_theorem": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "lean_statement_sha256": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_5_spherical_mgf_riccati"
+    },
+    {
+      "id": "L6",
+      "claim_id": "L6",
+      "informal_statement": "For every integer `d ≥ 1`: (1) for every `a ∈ ℝ`, `R ↦ u_d(a, R)` is a strictly increasing real-analytic bijection `(0, ∞) → (0, 1)`, its inverse `(a, u) ↦ R(a, u)` is `C^∞` on `ℝ × (0, 1)`, and `∂R/∂a (a, u) = M_d'(a R(a, u)) / M_d(a R(a, u))`; and (2) for any `0 ≤ a₁ < a₂`, the squared-radius transfer map `Φ_{a₂, a₁}(y₁) = R(a₂, u_d(a₁, √y₁))²` is real-analytic on `(0, ∞)` with `Φ'_{a₂, a₁}(y₁) > 1` and `Φ''_{a₂, a₁}(y₁) < 0` for all `y₁ > 0`.",
+      "lean_theorem": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "lean_statement_sha256": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_6_radius_flow_and_concavity"
+    },
+    {
+      "id": "L7",
+      "claim_id": "L7",
+      "informal_statement": "(1) For every `t ∈ (0, 1)`, the 1D scaled step map `G_t` is strictly increasing on `(0, ∞)` and satisfies `G_t(y)² ≥ (y²/3)(1 - (2/3) y²)` for every `y ∈ (0, 1]`; and (2) for every `σ, ρ > 0`, `y_{k+1} = G_t(y_k)` for all `k ≥ 1`, `1 ≤ J(t)`, `y_{J(t)} ∈ (1/√2, 2]`, and `(3/20) t · 3^{-n/2} < w_{J(t)+n} < (8/5) t · 3^{-n/2}` for every `n ∈ ℕ`.",
+      "lean_theorem": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "lean_statement_sha256": "61a7587462f8a0b8ad5ff7c910d15ac59ed64f90b40ef7bee3ae020b1d09df2a",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "id": "L8",
+      "claim_id": "L8",
+      "informal_statement": "(1) For every `d ≥ 1`, `σ, ρ > 0`, `μ ∈ ℝ^d`, and covering equal-mass sequence `B`, the coupled pair `(K̃, X)` under `Q_μ × Unif([0, 1])` has the exact same joint distribution as `(K, X_K)` under `agrsLaw` (`K̃ < ∞` almost surely, matching on every layer `k = j + 1` and Borel set `A`); and (2) in 1D, `L_k^μ < (33/10)/w_{k-1}` for all `k ≥ 1`, `t L_k^μ ≤ 6 · 3^{-(J - k)/2}` for `1 ≤ k ≤ J`, and `t L_k^μ ≤ 13 · 3^{(k - J)_+/2}` for all `k ≥ 1`.",
+      "lean_theorem": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "lean_statement_sha256": "a21f5351320fed67a857d75896e115f2337c68f23448383e86290efc6cd19129",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "footgun_signoffs": [
+    {
+      "declaration": "GaussianAGRS.IsCoveringEqualMass",
+      "kind": "junk_value_api",
+      "justification": "The proposal is a probability measure, so real conversion preserves each B mass. Equality to wⱼ makes every conditioning mass positive by RadialMonotonicity 693."
+    },
+    {
+      "declaration": "GaussianAGRS.acceptProb",
+      "kind": "division_operator",
+      "justification": "Division by S occurs only in the branch 0<S. AlgorithmCore 51–119 also identifies positive survival on admissible runs."
+    },
+    {
+      "declaration": "GaussianAGRS.acceptProb",
+      "kind": "junk_value_api",
+      "justification": "The converted factor is a proposal probability in [0,1], hence finite even before clipping."
+    },
+    {
+      "declaration": "GaussianAGRS.acceptProb",
+      "kind": "nat_truncating_sub",
+      "justification": "The likelihood and preceding threshold are reals. Negative residuals are removed by the explicit maximum."
+    },
+    {
+      "declaration": "GaussianAGRS.agrsLevel",
+      "kind": "division_operator",
+      "justification": "The denominator is wⱼ, initially one and positive at every successor by Contraction 104 and RadialMonotonicity 693."
+    },
+    {
+      "declaration": "GaussianAGRS.algoLevel",
+      "kind": "division_operator",
+      "justification": "At the successor step P(B(j+1))=wⱼ>0 by admissibility and C1."
+    },
+    {
+      "declaration": "GaussianAGRS.algoLevel",
+      "kind": "junk_value_api",
+      "justification": "Each converted B mass is bounded by the total proposal mass one."
+    },
+    {
+      "declaration": "GaussianAGRS.ballConst",
+      "kind": "division_operator",
+      "justification": "Division is real by 2 and by Γ(d/2+1), which is strictly positive at this positive argument."
+    },
+    {
+      "declaration": "GaussianAGRS.ballMass",
+      "kind": "junk_value_api",
+      "justification": "A ball has measure at most one under the Gaussian proposal, so the real mass retains its value."
+    },
+    {
+      "declaration": "GaussianAGRS.closedBallE",
+      "kind": "nat_truncating_sub",
+      "justification": "The vector difference is coordinatewise real subtraction before squaring, including when x lies below the center."
+    },
+    {
+      "declaration": "GaussianAGRS.condEntropyK",
+      "kind": "junk_value_api",
+      "justification": "The zero branch implements 0 log 0. C4 proves positive probabilities and summability of the actual entropy series at fixed μ."
+    },
+    {
+      "declaration": "GaussianAGRS.condMutualInfoXK",
+      "kind": "junk_value_api",
+      "justification": "C4 explicitly asserts summability of the weighted conditional divergences. EntropyExcess 850 and 1327 justify their density integrals."
+    },
+    {
+      "declaration": "GaussianAGRS.crossoverIndex",
+      "kind": "junk_value_api",
+      "justification": "IteratedLog 632 proves the set contains its least member with index ≥1, excluding the empty-set default."
+    },
+    {
+      "declaration": "GaussianAGRS.denInt",
+      "kind": "division_operator",
+      "justification": "The Gaussian exponent divides a real square by the nonzero constant 2."
+    },
+    {
+      "declaration": "GaussianAGRS.denInt",
+      "kind": "junk_value_api",
+      "justification": "The integrand is continuous on the finite interval. IteratedLog 96 proves strict positivity for y>0."
+    },
+    {
+      "declaration": "GaussianAGRS.densityPeak",
+      "kind": "division_operator",
+      "justification": "Both 2 and 2σ² are positive. The dimension is cast before real division in the power."
+    },
+    {
+      "declaration": "GaussianAGRS.densityRatio",
+      "kind": "division_operator",
+      "justification": "Positive σ and ρ give σ²>0 and 2ρ²v/σ²>0 in the exponent."
+    },
+    {
+      "declaration": "GaussianAGRS.densityRatio",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction of the mode is in the real vector space before normSq."
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogBeta",
+      "kind": "junk_value_api",
+      "justification": "C4 proves a positive clipped value almost surely at the accepted pair and integrability of its negative log. Zero on rejected regions cannot change this expectation."
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogMass",
+      "kind": "junk_value_api",
+      "justification": "At finite K the proposal mass is in (0,1] by C1. The infinite-time event is null and C4 proves integrability of this log cost."
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogSurv",
+      "kind": "junk_value_api",
+      "justification": "At the accepted layer survival lies in (0,1] almost surely. C4 supplies the negative-log integrability statement."
+    },
+    {
+      "declaration": "GaussianAGRS.expectedRuntime",
+      "kind": "junk_value_api",
+      "justification": "C1 eliminates infinite time almost surely. AlgorithmCore 979 gives the summable tail identity and EntropyExcess 207 proves integrability in every allowed dimension."
+    },
+    {
+      "declaration": "GaussianAGRS.gammaRate",
+      "kind": "division_operator",
+      "justification": "The real dimension d≥1 and constant 2 are nonzero denominators."
+    },
+    {
+      "declaration": "GaussianAGRS.gammaRate",
+      "kind": "junk_value_api",
+      "justification": "The argument 1+2/d exceeds one, giving a positive rate. See Contraction 78–90."
+    },
+    {
+      "declaration": "GaussianAGRS.iterLog",
+      "kind": "junk_value_api",
+      "justification": "Each step before stopping takes log of an argument greater than one. Later iterations cannot change the first crossing by IteratedLog 1100–1126."
+    },
+    {
+      "declaration": "GaussianAGRS.klGauss",
+      "kind": "junk_value_api",
+      "justification": "GaussianSetup 175, 295 and 437 give a positive likelihood, change of measure and integrable log under Qμ."
+    },
+    {
+      "declaration": "GaussianAGRS.klMeasures",
+      "kind": "junk_value_api",
+      "justification": "EntropyExcess 850 and 1295–1413 establish a finite conditional density relative to Qμ and weighted log integrability. Its zero set is null under the numerator measure."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "kind": "division_operator",
+      "justification": "The divided ODE uses z>0. The other denominators d, d²(d+2), f₁(x) for x≥0 and M(z)=f₁(z²) are positive by d≥1 and SphericalMGF 243."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "kind": "junk_value_api",
+      "justification": "SphericalMGF 205–229 and 409–418 give analytic series and regularity on an open set containing the nonnegative axis, including the ordinary derivatives at zero."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "kind": "nat_truncating_sub",
+      "justification": "Both d−1 and d−2 use real casts first. In dimension one the latter is −1. The Riccati residual is also real."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "kind": "division_operator",
+      "justification": "The MGF in the radius derivative equals f₁ at a square and is at least one even for negative shifts by SphericalMGF 211–249."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "kind": "junk_value_api",
+      "justification": "SphericalMGF 292, 1396 and 1444–1457 give the MGF derivative, actual shift derivative and analytic transfer on positive inputs."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "kind": "division_operator",
+      "justification": "All denominators are positive real constants including √2. The mass exponents divide after casting n to real."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "kind": "junk_value_api",
+      "justification": "The displayed square root has argument 2. IteratedLog 227–235 also establishes the positive step radicand on the open domain."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "The polynomial factor 1−(2/3)y² is real, and −n/2 negates the real cast."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "kind": "division_operator",
+      "justification": "Every wⱼ is positive by C1. The decimal coefficient and both exponents use real division by positive constants."
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "At Challenge 714 k≤J so J−k is exact. At 717 natural k−J implements (k−J)₊, with the cast preceding division by two."
+    },
+    {
+      "declaration": "GaussianAGRS.logStar",
+      "kind": "junk_value_api",
+      "justification": "IteratedLog 1080 supplies an iterate ≤1. The minimum is zero precisely for inputs already ≤1 by line 1100."
+    },
+    {
+      "declaration": "GaussianAGRS.margEntropyK",
+      "kind": "junk_value_api",
+      "justification": "EntropyExcess 423 proves positive mixed masses summing to one. C4 gives summability of the marginal entropy series with the usual zero convention."
+    },
+    {
+      "declaration": "GaussianAGRS.margPmfK",
+      "kind": "junk_value_api",
+      "justification": "EntropyExcess 423–438 proves continuity and domination by one for the layer probabilities under the prior, ensuring integrability."
+    },
+    {
+      "declaration": "GaussianAGRS.modeCenter",
+      "kind": "division_operator",
+      "justification": "Positive σ implies σ²>0 for every coordinate scaling."
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfo",
+      "kind": "division_operator",
+      "justification": "The dimension is converted to real and divided by the positive constant 2."
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfo",
+      "kind": "junk_value_api",
+      "justification": "The variance ratio is positive, so ln(1+λ) has argument greater than one."
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfoKMu",
+      "kind": "division_operator",
+      "justification": "EntropyExcess 423 proves qₖ>0 for every positive layer. The ratio is also guarded before division."
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfoKMu",
+      "kind": "junk_value_api",
+      "justification": "The probabilities are positive. EntropyExcess 1962–2099 sums the nonnegative correction p log(p/q)+q−p almost everywhere and cancels the normalized masses. C4 proves prior integrability."
+    },
+    {
+      "declaration": "GaussianAGRS.noiseRatio",
+      "kind": "division_operator",
+      "justification": "GaussianSetup 129–146 gives s_P>0 and t in (0,1)."
+    },
+    {
+      "declaration": "GaussianAGRS.numInt",
+      "kind": "division_operator",
+      "justification": "The exponent divides the real square (tu)² by the positive constant 2."
+    },
+    {
+      "declaration": "GaussianAGRS.numInt",
+      "kind": "junk_value_api",
+      "justification": "The integrand is continuous on each bounded integration interval. IteratedLog 107–155 proves Nₜ>D>0 at positive y for 0<t<1."
+    },
+    {
+      "declaration": "GaussianAGRS.phiTransfer",
+      "kind": "junk_value_api",
+      "justification": "L6 uses y>0, so √y is a positive radius whose ball mass lies in (0,1)."
+    },
+    {
+      "declaration": "GaussianAGRS.pmfK",
+      "kind": "junk_value_api",
+      "justification": "AlgorithmCore 310 normalizes the path law on admissible bounds. Its layer probabilities are finite."
+    },
+    {
+      "declaration": "GaussianAGRS.proposalCDF1D",
+      "kind": "junk_value_api",
+      "justification": "A Gaussian probability of a left ray is finite. RadialMonotonicity 1666 places it strictly between zero and one."
+    },
+    {
+      "declaration": "GaussianAGRS.proposalStd",
+      "kind": "junk_value_api",
+      "justification": "σ²+ρ² is positive and GaussianSetup 129–132 verifies positivity and the square identity."
+    },
+    {
+      "declaration": "GaussianAGRS.radiusInv",
+      "kind": "junk_value_api",
+      "justification": "Nonnegative radii give a lower bound. SphericalMGF 1256–1296 and RadialMonotonicity 153–216 give attained inverses on (0,1). Zero itself works at u=0."
+    },
+    {
+      "declaration": "GaussianAGRS.rearrangement",
+      "kind": "division_operator",
+      "justification": "The radial exponent uses real λ divided by 2."
+    },
+    {
+      "declaration": "GaussianAGRS.refLevel",
+      "kind": "division_operator",
+      "justification": "The denominator is the mass of the current centered set, starting at one and remaining positive by RadialMonotonicity 693."
+    },
+    {
+      "declaration": "GaussianAGRS.refLevel",
+      "kind": "junk_value_api",
+      "justification": "The centered event has finite proposal probability at every step, so its real conversion is exact."
+    },
+    {
+      "declaration": "GaussianAGRS.refMass",
+      "kind": "junk_value_api",
+      "justification": "The measure is bounded by total proposal mass one and the zeroth set has full mass."
+    },
+    {
+      "declaration": "GaussianAGRS.refNormRadius",
+      "kind": "division_operator",
+      "justification": "Only k≥1 enters the radius assertions. Then λ>0 and the centered level is strictly positive by C1."
+    },
+    {
+      "declaration": "GaussianAGRS.refNormRadius",
+      "kind": "junk_value_api",
+      "justification": "For k≥1 the peak exceeds the positive level. The log and radicand are positive. The whole initial space is handled separately."
+    },
+    {
+      "declaration": "GaussianAGRS.scaledRad",
+      "kind": "division_operator",
+      "justification": "GaussianSetup 139–146 places t strictly between zero and one for the required scales."
+    },
+    {
+      "declaration": "GaussianAGRS.scaledStep",
+      "kind": "division_operator",
+      "justification": "0<t<1 ensures 1−t²>0. IteratedLog 96 gives a positive denominator integral on y>0."
+    },
+    {
+      "declaration": "GaussianAGRS.scaledStep",
+      "kind": "junk_value_api",
+      "justification": "IteratedLog 107 and 227–235 establish a ratio above one, making the logarithm and radicand positive."
+    },
+    {
+      "declaration": "GaussianAGRS.snrRatio",
+      "kind": "division_operator",
+      "justification": "ρ>0 excludes a zero noise variance."
+    },
+    {
+      "declaration": "GaussianAGRS.sphCoeff",
+      "kind": "division_operator",
+      "justification": "For every product index j the denominator d+2j is at least one, with real arithmetic."
+    },
+    {
+      "declaration": "GaussianAGRS.sphF1",
+      "kind": "division_operator",
+      "justification": "The real cast of (2n)! is positive even at n=0."
+    },
+    {
+      "declaration": "GaussianAGRS.sphF1",
+      "kind": "junk_value_api",
+      "justification": "SphericalMGF 67 and 189–211 bound the coefficients by a factorial series, giving convergence for every input."
+    },
+    {
+      "declaration": "GaussianAGRS.sphF2",
+      "kind": "division_operator",
+      "justification": "The real cast of (2n+1)! is positive at all indices."
+    },
+    {
+      "declaration": "GaussianAGRS.sphF2",
+      "kind": "junk_value_api",
+      "justification": "SphericalMGF 67 and 197–208 give the shifted factorial bound and analytic series, excluding a divergent sum."
+    },
+    {
+      "declaration": "GaussianAGRS.sphMGF",
+      "kind": "division_operator",
+      "justification": "Every factorial (2n)! is positive and stays positive under the real cast."
+    },
+    {
+      "declaration": "GaussianAGRS.sphMGF",
+      "kind": "junk_value_api",
+      "justification": "RadialIntegral 108 proves summability for every real argument at d≥1."
+    },
+    {
+      "declaration": "GaussianAGRS.sphW",
+      "kind": "division_operator",
+      "justification": "SphericalMGF 243–249 proves f₁≥1 on x≥0, and continuity preserves nonvanishing near zero."
+    },
+    {
+      "declaration": "GaussianAGRS.stdBallMass",
+      "kind": "junk_value_api",
+      "justification": "The product standard normal is a probability measure, bounding each converted ball mass by one."
+    },
+    {
+      "declaration": "GaussianAGRS.stdBallRadius",
+      "kind": "junk_value_api",
+      "justification": "SphericalMGF 1256–1291 supplies a positive attaining radius for 0<u<1 and the inverse identities. The infimum is bounded below by zero."
+    },
+    {
+      "declaration": "GaussianAGRS.stopTime",
+      "kind": "junk_value_api",
+      "justification": "The extended natural infimum of no acceptances is infinity as intended. C1 proves that event null for every admissible sequence."
+    },
+    {
+      "declaration": "GaussianAGRS.survivalAt",
+      "kind": "junk_value_api",
+      "justification": "Both the proposal and target assign finite probability to every superlevel, so both conversions preserve the masses."
+    },
+    {
+      "declaration": "GaussianAGRS.survivalAt",
+      "kind": "nat_truncating_sub",
+      "justification": "The two masses are converted to reals before forming Qμ(H)−L P(H), with no truncation."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "kind": "junk_value_api",
+      "justification": "The proposal and normalized path probabilities are finite. SphericalMGF 1721 gives analytic transfer on the open interval, validating the ordinary second derivative."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "kind": "division_operator",
+      "justification": "Positive scales and d≥1 ensure λ, d+2, γ and ln 3 are positive. GaussianSetup 508 proves strictly positive KL even at the centered mean."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "kind": "junk_value_api",
+      "justification": "The logarithms use positive 1+λ, 3 and the positive Gamma-based volume constant. The positive part is an explicit maximum."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "kind": "nat_truncating_sub",
+      "justification": "The slope error is a real difference inside an absolute value. Indexing by j+1 avoids predecessor truncation."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+      "kind": "division_operator",
+      "justification": "The scale variance, t, ln(1/t), ln 3, KL and πe are positive, and 1+θ≥1 for finite θ. Near the left limit 0<t<1 eventually."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+      "kind": "junk_value_api",
+      "justification": "Both expectations carry integrability clauses. Positive scales ensure the log arguments are positive. The left limit eventually has 1−t²>0 and the limiting square root has positive argument."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The crossover lower bound subtracts two in ℤ. Runtime differences, normalized errors and 1−t² are real."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "kind": "division_operator",
+      "justification": "Variance and ln 3 are positive. Constants divide by 10 and the marginal probability in the information ratio is positive by EntropyExcess 423."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "kind": "junk_value_api",
+      "justification": "C4 supplies summability, integrability and almost sure positive log arguments for the realized costs. EntropyExcess 1962–2099 controls the inner information sum. Lines 757–774 exhibit scales (1,1) and the common bound ln(26.2)+1<4.3 for the supremum."
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "kind": "nat_truncating_sub",
+      "justification": "Both indices are cast to reals before taking differences, absolute values or positive parts. All cost offsets are real."
+    },
+    {
+      "declaration": "GaussianAGRS.tildeK",
+      "kind": "junk_value_api",
+      "justification": "The extended infimum permits infinity on an empty set. L8 proves finite time with probability one under the independent target and uniform law."
+    },
+    {
+      "declaration": "GaussianAGRS.transferMap",
+      "kind": "division_operator",
+      "justification": "The open interval has x>0 and positive scales ensure λ>0."
+    },
+    {
+      "declaration": "GaussianAGRS.transferMap",
+      "kind": "junk_value_api",
+      "justification": "For 0<x<peak the peak-to-input ratio exceeds one. The resulting positive radius has interior mass, so the inverse composition is valid."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "GaussianAGRS.normSq",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:40",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The sum over Fin d squares every coordinate, giving squared Euclidean length even though the ambient function norm can differ."
+    },
+    {
+      "decl": "GaussianAGRS.proposalStd",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:38-39",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The positive square root of the sum of variances is the proposal scale s_P."
+    },
+    {
+      "decl": "GaussianAGRS.snrRatio",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:39",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The ratio uses squared scales σ²/ρ², so λ is a variance ratio."
+    },
+    {
+      "decl": "GaussianAGRS.noiseRatio",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:39",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Dividing ρ by s_P gives t in (0,1). Every such t occurs with ρ=t and σ=√(1−t²)."
+    },
+    {
+      "decl": "GaussianAGRS.proposalMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:43",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The finite product uses centered Gaussian coordinates of variance σ²+ρ² and hence covariance vI."
+    },
+    {
+      "decl": "GaussianAGRS.targetMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:43",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Coordinate i has mean μᵢ and variance ρ² independently. The mean ranges over all real vectors."
+    },
+    {
+      "decl": "GaussianAGRS.priorMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:49",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The law on means has independent centered Gaussian coordinates of variance σ²."
+    },
+    {
+      "decl": "GaussianAGRS.modeCenter",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:46",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Multiplication by v/σ² acts on each coordinate of μ and locates the likelihood maximum."
+    },
+    {
+      "decl": "GaussianAGRS.densityPeak",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:44-46",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The real exponent d/2 and exponential of ‖μ‖²/(2σ²) give the peak attained at ν. See GaussianSetup 169–208."
+    },
+    {
+      "decl": "GaussianAGRS.densityRatio",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:43-46",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The exponent uses κ²=ρ²v/σ² per target line 20. GaussianSetup 295 proves the target equals the proposal weighted by this ratio."
+    },
+    {
+      "decl": "GaussianAGRS.klGauss",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:47-48",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The integral of log r uses Qμ. GaussianSetup 437–508 proves integrability, the closed form and strict positivity."
+    },
+    {
+      "decl": "GaussianAGRS.mutualInfo",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:48-49",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The specified Gaussian channel value is (d/2) ln(1+λ). GaussianSetup 565 identifies it with prior mean KL. A separate marginalization theorem is outside this definition."
+    },
+    {
+      "decl": "GaussianAGRS.closedBallE",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:40",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "On R≥0 the squared distance test includes exactly the closed Euclidean ball, including its boundary."
+    },
+    {
+      "decl": "GaussianAGRS.ballMass",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The proposal measures a ball centered at ν with physical radius s_P R. GaussianSetup 747 verifies the standardization."
+    },
+    {
+      "decl": "GaussianAGRS.radiusInv",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The infimum ranges over nonnegative radii attaining at least u. Strict increase and continuity give the inverse for 0<u<1 and zero is feasible at u=0."
+    },
+    {
+      "decl": "GaussianAGRS.rearrangement",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67-68",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The peak times exp(−λRμ(u)²/2) uses the inverse mass radius on the open probability interval."
+    },
+    {
+      "decl": "GaussianAGRS.transferMap",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:85-87",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Solving the first likelihood for its radius and taking its mass inverts the first rearrangement. The second mean then supplies the output. See RadialMonotonicity 153–279."
+    },
+    {
+      "decl": "GaussianAGRS.superlevelSet",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:56",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The weak inequality includes equality and at level zero covers all points."
+    },
+    {
+      "decl": "GaussianAGRS.survivalAt",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:56",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both masses use the same superlevel set. The real difference Qμ(H)−L P(H) gives the residual mass."
+    },
+    {
+      "decl": "GaussianAGRS.refLevel",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:60-61",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The initial level is zero. The successor adds centered survival divided by the current centered proposal mass."
+    },
+    {
+      "decl": "GaussianAGRS.refMass",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:60-61",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "This is P evaluated on the centered superlevel at its own threshold. In particular w₀=1 by Contraction 104."
+    },
+    {
+      "decl": "GaussianAGRS.agrsLevel",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:62-63",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The translated update starts at zero and divides its residual by centered wⱼ, independently of the translated set size."
+    },
+    {
+      "decl": "GaussianAGRS.agrsSurvival",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:62-63",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index j+1 evaluates the translated residual at Lⱼ. Thus step one uses the full initial mass. Step zero is unused."
+    },
+    {
+      "decl": "GaussianAGRS.proposalCDF1D",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:49",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The left ray ending at x includes x and is measured under the scalar proposal of variance v."
+    },
+    {
+      "decl": "GaussianAGRS.shiftedCDFSet",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:91",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Equality with a translated CDF value at some member of the reference set implements the full preimage in the single coordinate."
+    },
+    {
+      "decl": "GaussianAGRS.algoLevel",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:52-56",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The update from j to j+1 uses the actual mass of B(j+1). AlgorithmCore 51 derives agreement with the centered mass schedule on admissible bounds."
+    },
+    {
+      "decl": "GaussianAGRS.algoSurvival",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:52-56",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "At step j+1 the survival is evaluated at the preceding algorithm level. At j=0 this yields one."
+    },
+    {
+      "decl": "GaussianAGRS.acceptProb",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:54",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "At positive steps the code clips mass times the real likelihood residual divided by survival. It returns zero for nonpositive survival and accepts ties through stopTime."
+    },
+    {
+      "decl": "GaussianAGRS.agrsLaw",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:52-53",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each coordinate combines normalized restriction to B(j+1) with unit interval volume. The infinite product gives independence across all steps."
+    },
+    {
+      "decl": "GaussianAGRS.stopTime",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:54-57",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The infimum in extended naturals selects the first positive index with U≤β. The empty case is infinity."
+    },
+    {
+      "decl": "GaussianAGRS.outputX",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:54-57",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "On K=j+1 the output is proposal coordinate j. C1 excludes infinite time almost surely and no candidate has index zero."
+    },
+    {
+      "decl": "GaussianAGRS.IsCoveringEqualMass",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:90-92",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For each positive step the predicate requires measurability, exact reference mass and coverage. Positivity follows from C1 and nesting is absent from the general guarantee."
+    },
+    {
+      "decl": "GaussianAGRS.IsBorelFamily",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:57",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The joint graph in mean and point must be measurable separately at every positive step. No condition is added on the unused zero index."
+    },
+    {
+      "decl": "GaussianAGRS.expectedRuntime",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:23-25",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The path integral counts the successful proposal. Almost sure termination and EntropyExcess 207 justify using the finite natural projection."
+    },
+    {
+      "decl": "GaussianAGRS.gammaRate",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:98",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The dimension is cast to real before the divisions in (d/2) ln(1+2/d)."
+    },
+    {
+      "decl": "GaussianAGRS.ballConst",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:98",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The volume prefactor uses a real power and Γ(d/2+1). Its M symbol in the target is distinct from the function in L5."
+    },
+    {
+      "decl": "GaussianAGRS.refNormRadius",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:99",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Inversion of the centered density gives radius in proposal units for k≥1. The initial whole space needs no finite radius."
+    },
+    {
+      "decl": "GaussianAGRS.crossoverIndex",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:113-117",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The minimum begins at one and includes equality at 2t. IteratedLog 632 proves attainment and minimality."
+    },
+    {
+      "decl": "GaussianAGRS.iterLog",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:70-71",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Zero iterations return x. The recursion applies a natural logarithm before the remaining iterations, with only pre-crossing arguments relevant."
+    },
+    {
+      "decl": "GaussianAGRS.logStar",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:70-71",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The minimum includes n=0 and uses ≤1. IteratedLog 1080–1126 proves existence and the recursive characterization."
+    },
+    {
+      "decl": "GaussianAGRS.pmfK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:74",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each entry is the probability of an actual finite stopping layer under the product law. EntropyExcess 207 proves normalization on positive indices."
+    },
+    {
+      "decl": "GaussianAGRS.condEntropyK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:74",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The series starts at layer one for a fixed mean and implements the zero entropy contribution at zero probability."
+    },
+    {
+      "decl": "GaussianAGRS.margPmfK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:76",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each layer probability is integrated over the specified mean prior before computing entropy. EntropyExcess 423 establishes positive normalized masses."
+    },
+    {
+      "decl": "GaussianAGRS.margEntropyK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:74-76",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Shannon entropy uses the mixed masses and natural logs before any conditioning on shared randomness."
+    },
+    {
+      "decl": "GaussianAGRS.mutualInfoKMu",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:76-77",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The Gaussian prior averages the layer sum of pμ log(pμ/p). EntropyExcess 1962–2099 verifies the positive denominators and almost everywhere convergence."
+    },
+    {
+      "decl": "GaussianAGRS.klMeasures",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:7",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "On the conditional output laws of target lines 74–75 the numerator has a density relative to the target and an integrable log. This real formula makes no general claim for singular measures."
+    },
+    {
+      "decl": "GaussianAGRS.condOutputLaw",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:74-75",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Conditioning on K=k precedes pushing forward by the accepted proposal. EntropyExcess 778 and 850 establish measurability and the conditional density."
+    },
+    {
+      "decl": "GaussianAGRS.condMutualInfoXK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:74-75",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The sum weights KL of each conditional output relative to Qμ by its layer probability. C4 establishes positivity of all layers and summability."
+    },
+    {
+      "decl": "GaussianAGRS.expectedNegLogMass",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:142-146",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The cost is the negative natural log of the actual proposal mass at the accepted index. It measures ideal information only, as specified on line 154."
+    },
+    {
+      "decl": "GaussianAGRS.expectedNegLogSurv",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:142-146",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The path integral uses algorithm survival at K. Agreement with the deterministic survival follows from AlgorithmCore 60."
+    },
+    {
+      "decl": "GaussianAGRS.expectedNegLogBeta",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:142-146",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The realized clipped probability uses both K and X_K from the same sample path. C4 places it in (0,1] almost surely."
+    },
+    {
+      "decl": "GaussianAGRS.stdGauss",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:39-43",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Scaling the proposal coordinates by 1/s_P gives independent standard normals as in GaussianSetup 579."
+    },
+    {
+      "decl": "GaussianAGRS.stdBallMass",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The first coordinate carries the real center shift a. Rotational invariance and scaling in GaussianSetup 682–784 justify this axis reduction for L6 in claims line 14."
+    },
+    {
+      "decl": "GaussianAGRS.sphCoeff",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:40",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For the angular calculation behind Euclidean ball mass, the product is the even coordinate moment from the Beta(1/2,(d−1)/2) ratio for d≥2 and equals one for d=1. See claims line 13 and RadialIntegral 714."
+    },
+    {
+      "decl": "GaussianAGRS.sphMGF",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The angular factor in the radial integral is the even exponential series of L5 (claims line 13). RadialIntegral 141 and 714 identify cosh in dimension one and the normalized angular integral otherwise."
+    },
+    {
+      "decl": "GaussianAGRS.sphF1",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For L5 in claims line 13, replacing z² by x in the angular series gives coefficients cₙ/(2n)!. SphericalMGF 211 checks the substitution."
+    },
+    {
+      "decl": "GaussianAGRS.sphF2",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Differentiating the angular series gives z times this series at z² with coefficients cₙ₊₁/(2n+1)!. See claims line 13 and SphericalMGF 292–301."
+    },
+    {
+      "decl": "GaussianAGRS.sphW",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For the radial calculation, x f₂/f₁ gives z M′(z)/M(z) at x=z² and extends to zero. See claims line 13 and SphericalMGF 400–418."
+    },
+    {
+      "decl": "GaussianAGRS.stdBallRadius",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The standard Gaussian inverse takes the least nonnegative radius reaching u. L6 in claims line 14 verifies both identities for each real a and interior mass."
+    },
+    {
+      "decl": "GaussianAGRS.phiTransfer",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:67-68",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "As in claims line 14, this transports the mass at radius √y from a₁ to a₂ and squares the new radius. The shift order is preserved."
+    },
+    {
+      "decl": "GaussianAGRS.numInt",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:113-114",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In the scaled recursion of claims line 15 the centered proposal kernel at tu is integrated from zero to y. IteratedLog 89 and 288 connect this normalization to the original masses."
+    },
+    {
+      "decl": "GaussianAGRS.denInt",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:113-114",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For L7 in claims line 15 the corresponding unit-scale Gaussian kernel is integrated on the same interval. Common normalization cancels in the ratio."
+    },
+    {
+      "decl": "GaussianAGRS.scaledStep",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:113-114",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The square root uses 2 ln(Nₜ/D)/(1−t²). IteratedLog 288 derives the L7 update in claims line 15 from the centered recursion, fixing the meaning of Gₜ."
+    },
+    {
+      "decl": "GaussianAGRS.scaledRad",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:113-114",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Dividing Rₖ by t sends the crossover threshold to 2, giving the yₖ of claims line 15."
+    },
+    {
+      "decl": "GaussianAGRS.coupleMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:43-44",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The L8 experiment in claims line 16 uses a target sample and independent unit uniform. IteratedLog 1773 relates the resulting layers to the full sampler."
+    },
+    {
+      "decl": "GaussianAGRS.tildeK",
+      "discipline": "info-coding",
+      "canonical_reference": "sources/target.md:62-63",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For L8 in claims line 16 the first positive level at least U rμ(X) defines the coupled index. The exact joint layer identity and finiteness establish its law."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it using the metadata below."
+title: "Correctness, Multivariate Runtime Scaling, Iterated-Logarithm Law, and Bounded Index Entropy for Gaussian Adaptive Greedy Rejection Sampling (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+url: "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"

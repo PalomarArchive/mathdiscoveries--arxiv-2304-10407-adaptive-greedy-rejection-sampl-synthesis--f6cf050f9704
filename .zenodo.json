@@ -1,0 +1,188 @@
+{
+  "title": "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization proving 8 compared results (4 of 4 main theorems and 4 of 4 supporting lemmas) resolving both open problems of Gergely Flamich and Lucas Theis (Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Sections IV-V) for one-dimensional exact-mass Gaussian AGRS and extending the theory to all dimensions d >= 1. C1 proves strict convexity of the d-dimensional rearrangement transfer map, strict radial monotonicity of superlevel measures, explicit nested Borel-measurable equal-mass spherical bounds in R^d and 1D shifted-CDF bounds, and almost-sure termination with exact target law Q_mu. C2 proves exact geometric contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds in R^d and R, and sharp large-shift slope 1/gamma_d decreasing from 2/ln 3 to 1. C3 proves the uniform 1D iterated-logarithm runtime law around log*(1/t), average-case RCC divergence, asymptotic runtime-to-KL ratio classification, and the small-KL lower barrier. C4 proves uniform L^1 concentration around J(t), uniform marginal Shannon entropy sup H[K] < 4.3 nats, the exact four-term excess decomposition in every dimension d >= 1, and sharpened 1D ideal bound-mass cost bounds I < H[K] + E[-ln P(B_K)] < I + 9.8. Zero external hypotheses, zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only across all explicitly listed #print axioms queries in Verify.lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "Adaptive Greedy Rejection Sampling",
+    "relative entropy coding",
+    "channel simulation",
+    "iterated logarithm",
+    "Gaussian rearrangement"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2304.10407",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0805.0065",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1701.02827",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1810.00440",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2006.09952",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2010.01185",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2110.12805",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2111.00092",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2201.12857",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2206.08889",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2305.15313",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.06982",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.15746",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2401.16579",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2401.16707",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2402.03030",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.04363",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.12203",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2407.12970",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2501.14053",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2507.15757",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2602.07635",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2604.06055",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2604.23076",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.05538",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.20279",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/quant-ph/0106052",
+      "scheme": "url",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1109/tit.1985.1057034",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1109/tit.2009.2034824",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1561/0100000141",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.18653/v1/2025.findings-acl.936",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.16309",
+      "scheme": "url",
+      "relation": "references"
+    }
+  ]
+}

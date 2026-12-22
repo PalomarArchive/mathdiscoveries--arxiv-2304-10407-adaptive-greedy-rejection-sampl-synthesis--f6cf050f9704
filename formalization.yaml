@@ -1,0 +1,441 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of Gergely Flamich and Lucas Theis for one-dimensional exact-mass Gaussian Adaptive Greedy Rejection Sampling (arXiv:2304.10407v1, IEEE ISIT 2023) and extending the theory to all dimensions d >= 1. C1 and L5-L6 prove the spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, explicit nested equal-mass spherical bounds in R^d and 1D shifted-CDF bounds, and exact sampling. C2 proves geometric contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds, and sharp slope 1/gamma_d. C3 and L7-L8 prove post-crossover mass bounds, exact accepted-layer coupling, the uniform 1D iterated-logarithm runtime law with explicit integrability, ratio classification, and the small-KL barrier. C4 proves uniform L^1 concentration with explicit integrability, marginal index entropy sup H[K] < 4.3 nats, the exact four-term excess decomposition in all d >= 1, and sharpened 1D ideal bound-mass cost bounds. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.IT", "math.IT", "math.PR"]
+  msc2020: ["94A15", "65C05", "60E15"]
+
+sources:
+  - title: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of arXiv:2304.10407v1 for 1D exact-mass Gaussian AGRS and establishing the multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and four-term excess decomposition. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Adaptive Greedy Rejection Sampling"
+    authors:
+      - "Gergely Flamich"
+      - "Lucas Theis"
+    id: "https://arxiv.org/abs/2304.10407"
+    type: paper
+    location: "arXiv:2304.10407v1 (2023), IEEE International Symposium on Information Theory (ISIT 2023), Sections IV-V"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Primary open-access source introducing Adaptive Greedy Rejection Sampling (Algorithm 1), proposing the 1D shifted-CDF Gaussian AGRS variant, and posing both open problems (correctness/coverage of shifted-CDF bounds and O(D_KL[Q || P]) runtime) resolved unconditionally here for exact-mass Gaussian AGRS."
+  - title: "Communication Requirements for Generating Correlated Random Variables"
+    authors:
+      - "P. Cuff"
+    id: "arXiv:0805.0065"
+    type: paper
+    location: "https://arxiv.org/abs/0805.0065"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding. Published version doi:10.1109/ISIT.2008.4595216"
+  - title: "Strong Functional Representation Lemma and Applications to Coding Theorems"
+    authors:
+      - "C. T. Li"
+      - "A. El Gamal"
+    id: "arXiv:1701.02827"
+    type: paper
+    location: "https://arxiv.org/abs/1701.02827"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Minimal Random Code Learning: Getting Bits Back from Compressed Model Parameters"
+    authors:
+      - "M. Havasi"
+      - "R. Peharz"
+      - "J. M. Hernández-Lobato"
+    id: "arXiv:1810.00440"
+    type: paper
+    location: "https://arxiv.org/abs/1810.00440"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Universally Quantized Neural Compression"
+    authors:
+      - "E. Agustsson"
+      - "L. Theis"
+    id: "arXiv:2006.09952"
+    type: paper
+    location: "https://arxiv.org/abs/2006.09952"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Compressing Images by Encoding Their Latent Representations with Relative Entropy Coding"
+    authors:
+      - "G. Flamich"
+      - "M. Havasi"
+      - "J. M. Hernández-Lobato"
+    id: "arXiv:2010.01185"
+    type: paper
+    location: "https://arxiv.org/abs/2010.01185"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Algorithms for the Communication of Samples"
+    authors:
+      - "L. Theis"
+      - "N. Yosri"
+    id: "arXiv:2110.12805"
+    type: paper
+    location: "https://arxiv.org/abs/2110.12805"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Optimal Compression of Locally Differentially Private Mechanisms"
+    authors:
+      - "Abhin Shah"
+      - "Wei-Ning Chen"
+      - "Johannes Balle"
+      - "Peter Kairouz"
+      - "Lucas Theis"
+    id: "arXiv:2111.00092"
+    type: paper
+    location: "https://arxiv.org/abs/2111.00092"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Fast Relative Entropy Coding with A* Coding"
+    authors:
+      - "G. Flamich"
+      - "S. Markou"
+      - "J. M. Hernández-Lobato"
+    id: "arXiv:2201.12857"
+    type: paper
+    location: "https://arxiv.org/abs/2201.12857"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Lossy Compression with Gaussian Diffusion"
+    authors:
+      - "Lucas Theis"
+      - "Tim Salimans"
+      - "Matthew D. Hoffman"
+      - "Fabian Mentzer"
+    id: "arXiv:2206.08889"
+    type: paper
+    location: "https://arxiv.org/abs/2206.08889"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Greedy Poisson Rejection Sampling"
+    authors:
+      - "G. Flamich"
+    id: "arXiv:2305.15313"
+    type: paper
+    location: "https://arxiv.org/abs/2305.15313"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Communication-Efficient Laplace Mechanism for Differential Privacy via Random Quantization"
+    authors:
+      - "Ali Moradi Shahmiri"
+      - "Chih Wei Ling"
+      - "Cheuk Ting Li"
+    id: "arXiv:2309.06982"
+    type: paper
+    location: "https://arxiv.org/abs/2309.06982"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Faster Relative Entropy Coding with Greedy Rejection Coding"
+    authors:
+      - "G. Flamich"
+      - "S. Markou"
+      - "J. M. Hernández-Lobato"
+    id: "arXiv:2309.15746"
+    type: paper
+    location: "https://arxiv.org/abs/2309.15746"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding. Published version doi:10.52202/075280-2199"
+  - title: "On Channel Simulation with Causal Rejection Samplers"
+    authors:
+      - "D. Goc"
+      - "G. Flamich"
+    id: "arXiv:2401.16579"
+    type: paper
+    location: "https://arxiv.org/abs/2401.16579"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Optimal Redundancy in Exact Channel Synthesis"
+    authors:
+      - "S. M. Sriramu"
+      - "A. B. Wagner"
+    id: "arXiv:2401.16707"
+    type: paper
+    location: "https://arxiv.org/abs/2401.16707"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Rejection-Sampled Universal Quantization for Smaller Quantization Errors"
+    authors:
+      - "C. W. Ling"
+      - "C. T. Li"
+    id: "arXiv:2402.03030"
+    type: paper
+    location: "https://arxiv.org/abs/2402.03030"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding. Published version doi:10.1109/ISIT57864.2024.10619181"
+  - title: "Some Notes on the Sample Complexity of Approximate Channel Simulation"
+    authors:
+      - "G. Flamich"
+      - "L. Wells"
+    id: "arXiv:2405.04363"
+    type: paper
+    location: "https://arxiv.org/abs/2405.04363"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Accelerating Relative Entropy Coding with Space Partitioning"
+    authors:
+      - "Jiajun He"
+      - "Gergely Flamich"
+      - "José Miguel Hernández-Lobato"
+    id: "arXiv:2405.12203"
+    type: paper
+    location: "https://arxiv.org/abs/2405.12203"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Gaussian Channel Simulation with Rotated Dithered Quantization"
+    authors:
+      - "S. Kobus"
+      - "L. Theis"
+      - "D. Gündüz"
+    id: "arXiv:2407.12970"
+    type: paper
+    location: "https://arxiv.org/abs/2407.12970"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding. Published version doi:10.1109/ISIT57864.2024.10619428"
+  - title: "The Redundancy of Non-Singular Channel Simulation"
+    authors:
+      - "G. Flamich"
+      - "S. M. Sriramu"
+      - "A. B. Wagner"
+    id: "arXiv:2501.14053"
+    type: paper
+    location: "https://arxiv.org/abs/2501.14053"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Remote Channel Synthesis"
+    authors:
+      - "Yassine Hamdi"
+      - "Deniz Gündüz"
+    id: "arXiv:2507.15757"
+    type: paper
+    location: "https://arxiv.org/abs/2507.15757"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Data Compression with Stochastic Codes"
+    authors:
+      - "Gergely Flamich"
+      - "Deniz Gündüz"
+    id: "arXiv:2602.07635"
+    type: paper
+    location: "https://arxiv.org/abs/2602.07635"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Singular Relative Entropy Coding with Bits-Back Rejection Sampling"
+    authors:
+      - "Gergely Flamich"
+      - "Spencer Hill"
+    id: "arXiv:2604.06055"
+    type: paper
+    location: "https://arxiv.org/abs/2604.06055"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Rejection Sampling is Optimal for Relative Entropy Coding"
+    authors:
+      - "Spencer Hill"
+      - "Fady Alajaji"
+      - "Tamás Linder"
+      - "Gergely Flamich"
+    id: "arXiv:2604.23076"
+    type: paper
+    location: "https://arxiv.org/abs/2604.23076"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Riccati Reductions for Modified Bessel Ratios: Bernstein Positivity, Exact Certificates, and Transfer Obstructions"
+    authors:
+      - "Domingos S. P. Salazar"
+    id: "arXiv:2607.05538"
+    type: paper
+    location: "https://arxiv.org/abs/2607.05538"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The canonical product for modified Bessel functions gives a second explanation of the spherical concavity calculation."
+  - title: "Data Compression with Relative Entropy Coding"
+    authors:
+      - "Gergely Flamich"
+    id: "arXiv:2506.16309"
+    type: paper
+    location: "https://arxiv.org/abs/2506.16309"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Conditional output entropy gives a coding lower bound given shared randomness."
+  - title: "Functional Information, Optimal Channel Simulation and Lossy Source Coding"
+    authors:
+      - "Gergely Flamich"
+      - "Spencer Hill"
+      - "Fady Alajaji"
+      - "Tamás Linder"
+    id: "arXiv:2611.20279"
+    type: paper
+    location: "https://arxiv.org/abs/2611.20279"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Entanglement-Assisted Capacity of a Quantum Channel and the Reverse Shannon Theorem"
+    authors:
+      - "C. H. Bennett"
+      - "P. W. Shor"
+      - "J. A. Smolin"
+      - "A. V. Thapliyal"
+    id: "arXiv:quant-ph/0106052"
+    type: paper
+    location: "https://arxiv.org/abs/quant-ph/0106052"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding. Published version doi:10.1109/TIT.2002.802612"
+  - title: "On Universal Quantization"
+    authors:
+      - "J. Ziv"
+    id: "doi:10.1109/TIT.1985.1057034"
+    type: paper
+    location: "https://doi.org/10.1109/TIT.1985.1057034"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "The Communication Complexity of Correlation"
+    authors:
+      - "P. Harsha"
+      - "R. Jain"
+      - "D. McAllester"
+      - "J. Radhakrishnan"
+    id: "doi:10.1109/TIT.2009.2034824"
+    type: paper
+    location: "https://doi.org/10.1109/TIT.2009.2034824"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Channel Simulation: Theory and Applications to Lossy Compression and Differential Privacy"
+    authors:
+      - "C. T. Li"
+    id: "doi:10.1561/0100000141"
+    type: paper
+    location: "https://doi.org/10.1561/0100000141"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+  - title: "Speculative Sampling via Exponential Races"
+    authors:
+      - "Szymon Kobus"
+      - "Deniz Gunduz"
+    id: "doi:10.18653/v1/2025.findings-acl.936"
+    type: paper
+    location: "https://doi.org/10.18653/v1/2025.findings-acl.936"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on channel simulation, sampling or coding."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry in Solution.lean and the GaussianAGRS library, zero native_decide;
+    Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders).
+    Coverage by this package's Palomar comparison: all 8 compared declarations
+    (C1-C4 main theorems and L5-L8 core lemmas) in Challenge.lean are proved in
+    Solution.lean and backed by GaussianAGRS/*.lean and GaussianAGRS/Verify.lean
+    across all explicitly listed #print axioms queries, with zero external
+    hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped all 8 formal Lean 4 theorem/lemma statements and all 66 project-local definitions in Challenge.lean against their informal claims, paired with definition calibrations and hypothesis-satisfiability witnesses in GaussianAGRS/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 8 compared declarations (C1-C4 and L5-L8); zero external hypotheses."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 8 compared theorem/lemma specifications (C1-C4 and L5-L8) in
+    Challenge.lean (which intentionally holds Palomar Comparator sorry
+    placeholders) proved unconditionally in Solution.lean and the audited
+    GaussianAGRS library modules listed in GaussianAGRS/Verify.lean (zero sorry
+    in Solution.lean and the audited library, zero native_decide, standard
+    axioms only); comparator.json restricts all 8 compared declarations to the
+    standard axioms. An automated statement-fidelity assessment mapped all 8
+    formal Lean statements and all 66 project-local definitions against their
+    informal mathematical statements, backed by GaussianAGRS/Sanity.lean. No
+    human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "GaussianAGRS"
+  theorems:
+    - name: "theorem_1_rearrangement_and_correctness"
+      informal: "For every d >= 1 and sigma, rho > 0: strict convexity of the d-dimensional rearrangement transfer map; strict radial monotonicity of superlevel measures; explicit nested Borel-measurable equal-mass spherical bounds in R^d and 1D shifted-CDF bounds; and almost-sure termination with exact survival probabilities and target law Q_mu under any covering equal-mass Borel sequence."
+    - name: "theorem_2_contraction_and_slope"
+      informal: "For every d >= 1 and sigma, rho > 0: centered ball characterization, strict geometric squared-radius contraction R_{k+1}^2 < (d/(d+2)) R_k^2, exponential mass bound with rate gamma_d = (d/2) ln(1 + 2/d) and positive rescaled limit C_*, global affine runtime upper bounds in R^d and R, and sharp large-shift slope lim E[K|mu]/D_KL = 1/gamma_d strictly decreasing from 2/ln 3 to 1."
+    - name: "theorem_3_iterated_log_law"
+      informal: "In 1D exact-mass Gaussian AGRS: crossover index bounds log*(1/t) - 2 <= J(t) <= log*(1/t) + 1, explicit integrability and uniform two-sided pointwise runtime law around log*(1/t) + m^2/ln 3, explicit prior-average integrability and average-case RCC runtime bounds around log*(exp(I)), complete asymptotic runtime-to-KL ratio classification as D_KL -> infinity, and small-KL lower barrier ruling out uniform 1 + C D_KL bounds."
+    - name: "theorem_4_entropy_and_excess_decomposition"
+      informal: "Explicit inner/outer integrability and uniform 1D L^1 concentration of K around J(t), uniform marginal Shannon entropy bound sup_{sigma, rho > 0} H[K] < 4.3 nats, exact pointwise and prior-averaged four-term nonnegative excess decomposition in every dimension d >= 1 with explicit summability and integrability, and sharpened 1D ideal bound-mass cost bounds yielding I < H[K] + E[-ln P(B_K)] < I + 9.8."
+    - name: "lemma_5_spherical_mgf_riccati"
+      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; real-analytic ratio w(x) = x f_2(x)/f_1(x) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
+    - name: "lemma_6_radius_flow_and_concavity"
+      informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing real-analytic bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is real-analytic on (0, infinity) with Phi' > 1 and Phi'' < 0."
+    - name: "lemma_7_post_crossover_mass_bounds"
+      informal: "For 1D Gaussian AGRS: strict monotonicity and quadratic lower bound G_t(y)^2 >= (y^2/3)(1 - (2/3) y^2) of the scaled step map G_t; scaled recursion y_{k+1} = G_t(y_k); crossover radius y_{J(t)} in (1/sqrt(2), 2]; and uniform post-crossover mass bounds (3/20) t 3^{-n/2} < w_{J(t)+n} < (8/5) t 3^{-n/2}."
+    - name: "lemma_8_coupling_and_level_bounds"
+      informal: "Exact joint-distribution coupling (K_tilde, X) =_d (K, X_K) under Q_mu x Unif([0, 1]) in every dimension d >= 1; universal 1D level bound L_k^mu < (33/10)/w_{k-1}; and scaled pre-/post-crossover level bounds t L_k^mu <= 6 * 3^{-(J-k)/2} for 1 <= k <= J and t L_k^mu <= 13 * 3^{(k-J)_+/2} for all k >= 1."
+
+acknowledgements: "Built on Lean 4 and Mathlib. The background sources provide context for the sampling and coding questions. None supplies an axiom or external hypothesis."

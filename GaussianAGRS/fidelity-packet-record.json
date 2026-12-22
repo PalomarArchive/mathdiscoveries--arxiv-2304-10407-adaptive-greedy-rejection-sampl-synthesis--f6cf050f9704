@@ -1,0 +1,608 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "00c7b63c5ed8e4baacfdc9f20b2b931df35f0361f726c547a785840b987ab107",
+    "lake-manifest.json": "80b2652b03368c740d620fb412cb6861cb20f68535c8ff5f9f3114e8bfdaea6e",
+    "lakefile.toml": "8d34108e2fab2c5577a92e915311b3b90fca77e8a7ee45a1ae2c5c8ec9a5cd2d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "b9b5acf79c2c18134f49ceac01044af595eb3a78a310fa0290116692003927e3",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "GaussianAGRS.IsCoveringEqualMass",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.acceptProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.acceptProb",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.ballConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.ballMass",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.condEntropyK",
+        "details": [
+          "Real.log",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.condMutualInfoXK",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.crossoverIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.denInt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.denInt",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.densityPeak",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.densityRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.expectedNegLogBeta",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.expectedNegLogMass",
+        "details": [
+          "ENNReal.toReal",
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.expectedNegLogSurv",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.expectedRuntime",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.gammaRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.gammaRate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.klGauss",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.klMeasures",
+        "details": [
+          "ENNReal.toReal",
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "GaussianAGRS.logStar",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.margEntropyK",
+        "details": [
+          "Real.log",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.margPmfK",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.modeCenter",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.mutualInfo",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.mutualInfo",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.mutualInfoKMu",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.mutualInfoKMu",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.noiseRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.numInt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.numInt",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.phiTransfer",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.pmfK",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.proposalCDF1D",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.proposalStd",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.radiusInv",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.rearrangement",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.refMass",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.refNormRadius",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.refNormRadius",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.scaledRad",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.scaledStep",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.scaledStep",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.snrRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.sphCoeff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.sphF1",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.sphF1",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.sphF2",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.sphF2",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.sphMGF",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.sphMGF",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.sphW",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.stdBallMass",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.stdBallRadius",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.stopTime",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.survivalAt",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+        "details": [
+          "ENNReal.toReal",
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+        "details": [
+          "ENNReal.toReal",
+          "MeasureTheory.integral",
+          "Real.log",
+          "SupSet.sSup",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.tildeK",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "GaussianAGRS.transferMap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "GaussianAGRS.transferMap",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "GaussianAGRS.lemma_5_spherical_mgf_riccati": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "GaussianAGRS.lemma_6_radius_flow_and_concavity": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "GaussianAGRS.lemma_7_post_crossover_mass_bounds": "True",
+      "GaussianAGRS.lemma_8_coupling_and_level_bounds": "True",
+      "GaussianAGRS.theorem_1_rearrangement_and_correctness": "∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ), True",
+      "GaussianAGRS.theorem_2_contraction_and_slope": "∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ), True",
+      "GaussianAGRS.theorem_3_iterated_log_law": "True",
+      "GaussianAGRS.theorem_4_entropy_and_excess_decomposition": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "GaussianAGRS.lemma_5_spherical_mgf_riccati": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
+      "GaussianAGRS.lemma_6_radius_flow_and_concavity": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
+      "GaussianAGRS.lemma_7_post_crossover_mass_bounds": "61a7587462f8a0b8ad5ff7c910d15ac59ed64f90b40ef7bee3ae020b1d09df2a",
+      "GaussianAGRS.lemma_8_coupling_and_level_bounds": "a21f5351320fed67a857d75896e115f2337c68f23448383e86290efc6cd19129",
+      "GaussianAGRS.theorem_1_rearrangement_and_correctness": "b06ac406dfece1c247be388a98371f136663538b32fa9079090fb4d767cfecfa",
+      "GaussianAGRS.theorem_2_contraction_and_slope": "cac8a48b0cfb35994f2c06beb5c4339053c25448f22afe77acdbf76351e627a1",
+      "GaussianAGRS.theorem_3_iterated_log_law": "0cd8ecd93103456c1d02ba94b359967cce88ae4f531978b183384f8efc1329ea",
+      "GaussianAGRS.theorem_4_entropy_and_excess_decomposition": "445912d5d4698f568a53a094534fdf6074ce23a64c549b40e02761a849a0c4a6"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "GaussianAGRS"
+}

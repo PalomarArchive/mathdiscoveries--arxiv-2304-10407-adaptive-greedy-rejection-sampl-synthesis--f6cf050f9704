@@ -1,0 +1,860 @@
+GaussianAGRS.theorem_1_rearrangement_and_correctness : ∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (σ ρ : ℝ),
+      0 < σ →
+        0 < ρ →
+          (∀ (μ₁ μ₂ : Fin d → ℝ),
+              GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ →
+                ContDiffOn ℝ ⊤ (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
+                  StrictMonoOn (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
+                    StrictConvexOn ℝ (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁))
+                        (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) ∧
+                      ∀ x ∈ Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁),
+                        0 < deriv (deriv (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)) x) ∧
+            ((∀ (k : ℕ),
+                  GaussianAGRS.refLevel d σ ρ k < GaussianAGRS.refLevel d σ ρ (k + 1) ∧
+                    GaussianAGRS.refLevel d σ ρ (k + 1) < GaussianAGRS.densityPeak d σ ρ 0 ∧
+                      0 < GaussianAGRS.refMass d σ ρ (k + 1) ∧
+                        GaussianAGRS.refMass d σ ρ (k + 1) < GaussianAGRS.refMass d σ ρ k ∧
+                          0 < GaussianAGRS.agrsSurvival d σ ρ 0 (k + 1)) ∧
+                ∀ (k : ℕ) (μ μ₁ μ₂ : Fin d → ℝ),
+                  1 ≤ k →
+                    GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ →
+                      0 < GaussianAGRS.agrsLevel d σ ρ μ k ∧
+                        GaussianAGRS.agrsLevel d σ ρ μ k < GaussianAGRS.densityPeak d σ ρ μ ∧
+                          0 < GaussianAGRS.agrsSurvival d σ ρ μ (k + 1) ∧
+                            0 <
+                                ((GaussianAGRS.proposalMeasure d σ ρ)
+                                    (GaussianAGRS.superlevelSet d σ ρ μ₂ (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal ∧
+                              ((GaussianAGRS.proposalMeasure d σ ρ)
+                                      (GaussianAGRS.superlevelSet d σ ρ μ₂
+                                        (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal <
+                                  ((GaussianAGRS.proposalMeasure d σ ρ)
+                                      (GaussianAGRS.superlevelSet d σ ρ μ₁
+                                        (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ∧
+                                ((GaussianAGRS.proposalMeasure d σ ρ)
+                                      (GaussianAGRS.superlevelSet d σ ρ μ₁
+                                        (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ≤
+                                  GaussianAGRS.refMass d σ ρ k) ∧
+              (∃ Rtilde Bball,
+                  GaussianAGRS.IsBorelFamily d Bball ∧
+                    (∀ (k : ℕ), 2 ≤ k → Continuous fun μ => Rtilde μ k) ∧
+                      ∀ (μ : Fin d → ℝ),
+                        Bball μ 1 = Set.univ ∧
+                          GaussianAGRS.IsCoveringEqualMass d σ ρ μ (Bball μ) ∧
+                            (∀ (j : ℕ),
+                                1 ≤ j →
+                                  0 < Rtilde μ (j + 1) ∧
+                                    Bball μ (j + 1) =
+                                        GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) (Rtilde μ (j + 1)) ∧
+                                      ∀ (R : ℝ),
+                                        0 < R →
+                                          ((GaussianAGRS.proposalMeasure d σ ρ)
+                                                  (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) R)).toReal =
+                                              GaussianAGRS.refMass d σ ρ j →
+                                            R = Rtilde μ (j + 1)) ∧
+                              (∀ (j : ℕ), Bball μ (j + 2) ⊂ Bball μ (j + 1)) ∧
+                                (μ ≠ 0 →
+                                  ∀ (j : ℕ),
+                                    1 ≤ j →
+                                      GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊂
+                                        Bball μ (j + 1))) ∧
+                (∃ c Bcdf,
+                    GaussianAGRS.IsBorelFamily 1 Bcdf ∧
+                      (∀ (j : ℕ), Continuous fun μ => c μ (j + 1)) ∧
+                        ∀ (μ : Fin 1 → ℝ),
+                          c μ 1 = 0 ∧
+                            (∀ (j : ℕ), c 0 (j + 1) = 0) ∧
+                              (∀ (j : ℕ),
+                                  1 ≤ j →
+                                    ∀ y ∈ GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j),
+                                      c μ (j + 1) + GaussianAGRS.proposalCDF1D σ ρ (y 0) ∈ Set.Ioo 0 1) ∧
+                                (∀ (j : ℕ),
+                                    Bcdf μ (j + 1) =
+                                      GaussianAGRS.shiftedCDFSet σ ρ (c μ (j + 1))
+                                        (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j))) ∧
+                                  GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧
+                                    ∀ (j : ℕ), Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1)) ∧
+                  ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+                    GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
+                      (GaussianAGRS.agrsLaw d σ ρ B) {ω | GaussianAGRS.stopTime d σ ρ μ B ω < ⊤} = 1 ∧
+                        (∀ (j : ℕ),
+                            ((GaussianAGRS.agrsLaw d σ ρ B) {ω | ↑(j + 1) ≤ GaussianAGRS.stopTime d σ ρ μ B ω}).toReal =
+                              GaussianAGRS.agrsSurvival d σ ρ μ (j + 1)) ∧
+                          ∀ (A : Set (Fin d → ℝ)),
+                            MeasurableSet A →
+                              (GaussianAGRS.agrsLaw d σ ρ B) {ω | GaussianAGRS.outputX d σ ρ μ B ω ∈ A} =
+                                (GaussianAGRS.targetMeasure d μ ρ) A
+GaussianAGRS.theorem_2_contraction_and_slope : ∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (σ ρ : ℝ),
+      0 < σ →
+        0 < ρ →
+          ((∀ (k : ℕ),
+                1 ≤ k →
+                  GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k) =
+                    GaussianAGRS.closedBallE 0 (GaussianAGRS.proposalStd σ ρ * GaussianAGRS.refNormRadius d σ ρ k)) ∧
+              GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 =
+                  ↑d / GaussianAGRS.snrRatio σ ρ * Real.log (1 + GaussianAGRS.snrRatio σ ρ) ∧
+                GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 < ↑d ∧
+                  (∀ (k : ℕ),
+                      1 ≤ k →
+                        GaussianAGRS.refNormRadius d σ ρ (k + 1) ^ 2 <
+                          ↑d / (↑d + 2) * GaussianAGRS.refNormRadius d σ ρ k ^ 2) ∧
+                    (∀ (j : ℕ),
+                        GaussianAGRS.refMass d σ ρ (j + 1) <
+                            GaussianAGRS.ballConst d *
+                                (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ (↑d / 2) *
+                              Real.exp (-GaussianAGRS.gammaRate d * ↑j) ∧
+                          GaussianAGRS.ballConst d *
+                                (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ (↑d / 2) *
+                              Real.exp (-GaussianAGRS.gammaRate d * ↑j) <
+                            GaussianAGRS.ballConst d * Real.exp (-GaussianAGRS.gammaRate d * ↑j)) ∧
+                      ∃ Cstar,
+                        0 < Cstar ∧
+                          ∀ (σ' ρ' : ℝ),
+                            0 < σ' →
+                              0 < ρ' →
+                                GaussianAGRS.snrRatio σ' ρ' = GaussianAGRS.snrRatio σ ρ →
+                                  Filter.Tendsto
+                                    (fun k => Real.exp (GaussianAGRS.gammaRate d * ↑k) * GaussianAGRS.refMass d σ' ρ' k)
+                                    Filter.atTop (nhds Cstar)) ∧
+            ((∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+                  GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
+                    GaussianAGRS.expectedRuntime d σ ρ μ B ≤
+                      1 / GaussianAGRS.gammaRate d * GaussianAGRS.klGauss d σ ρ μ + 3 +
+                        (1 + Real.exp (-1) + max (Real.log (GaussianAGRS.ballConst d)) 0) / GaussianAGRS.gammaRate d) ∧
+                (∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+                    GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
+                      GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤
+                        2 / Real.log 3 * GaussianAGRS.klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧
+                  (∀ (D₀ : ℝ),
+                      0 < D₀ →
+                        ∃ C,
+                          0 < C ∧
+                            ∀ (σ' ρ' : ℝ),
+                              0 < σ' →
+                                0 < ρ' →
+                                  ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+                                    GaussianAGRS.IsCoveringEqualMass 1 σ' ρ' μ B →
+                                      D₀ ≤ GaussianAGRS.klGauss 1 σ' ρ' μ →
+                                        GaussianAGRS.expectedRuntime 1 σ' ρ' μ B ≤ C * GaussianAGRS.klGauss 1 σ' ρ' μ) ∧
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+                          GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
+                            GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ C * GaussianAGRS.klGauss 1 σ ρ μ) ∧
+              (∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ M,
+                      ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+                        GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
+                          M ≤ GaussianAGRS.normSq μ →
+                            |GaussianAGRS.expectedRuntime d σ ρ μ B / GaussianAGRS.klGauss d σ ρ μ -
+                                  1 / GaussianAGRS.gammaRate d| <
+                              ε) ∧
+                (StrictAnti fun n => 1 / GaussianAGRS.gammaRate (n + 1)) ∧
+                  1 / GaussianAGRS.gammaRate 1 = 2 / Real.log 3 ∧
+                    Filter.Tendsto (fun n => 1 / GaussianAGRS.gammaRate (n + 1)) Filter.atTop (nhds 1)
+GaussianAGRS.theorem_3_iterated_log_law : (∀ (σ ρ : ℝ),
+    0 < σ →
+      0 < ρ →
+        ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) - 2 ≤ ↑(GaussianAGRS.crossoverIndex σ ρ) ∧
+          ↑(GaussianAGRS.crossoverIndex σ ρ) ≤ ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) + 1) ∧
+  (∀ (σ ρ : ℝ),
+      0 < σ →
+        0 < ρ →
+          ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+            GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
+              MeasureTheory.Integrable (fun ω => ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat)
+                  (GaussianAGRS.agrsLaw 1 σ ρ B) ∧
+                ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) +
+                        GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) -
+                      16 <
+                    GaussianAGRS.expectedRuntime 1 σ ρ μ B ∧
+                  GaussianAGRS.expectedRuntime 1 σ ρ μ B <
+                    ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) +
+                        GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) +
+                      7) ∧
+    (∀ (σ ρ : ℝ),
+        0 < σ →
+          0 < ρ →
+            ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+              GaussianAGRS.IsBorelFamily 1 B →
+                (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                  MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ))
+                      (GaussianAGRS.priorMeasure 1 σ) ∧
+                    ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) - 16 <
+                        ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧
+                      ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
+                        ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) + 8) ∧
+      (∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)),
+          (∀ (n : ℕ), 0 < σ n ∧ 0 < ρ n ∧ GaussianAGRS.IsCoveringEqualMass 1 (σ n) (ρ n) (μ n) (B n)) →
+            Filter.Tendsto (fun n => GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop Filter.atTop →
+              (∀ (θ : ℝ),
+                  0 ≤ θ →
+                    Filter.Tendsto
+                        (fun n =>
+                          GaussianAGRS.normSq (μ n) /
+                            ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n)))))
+                        Filter.atTop (nhds θ) →
+                      Filter.Tendsto
+                        (fun n =>
+                          GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) /
+                            GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n))
+                        Filter.atTop (nhds (2 / Real.log 3 * (θ / (1 + θ))))) ∧
+                (Filter.Tendsto
+                    (fun n =>
+                      GaussianAGRS.normSq (μ n) /
+                        ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n)))))
+                    Filter.atTop Filter.atTop →
+                  Filter.Tendsto
+                    (fun n =>
+                      GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) / GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n))
+                    Filter.atTop (nhds (2 / Real.log 3)))) ∧
+        (∀ (σ ρ : ℝ),
+            0 < σ →
+              0 < ρ →
+                ∀ (B : ℕ → Set (Fin 1 → ℝ)),
+                  GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B →
+                    GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0 ≤
+                      (GaussianAGRS.expectedRuntime 1 σ ρ 0 B - 1) / GaussianAGRS.klGauss 1 σ ρ 0) ∧
+          (Filter.Tendsto
+                (fun t =>
+                  (1 - t) *
+                    (GaussianAGRS.agrsSurvival 1 (√(1 - t ^ 2)) t 0 2 / GaussianAGRS.klGauss 1 (√(1 - t ^ 2)) t 0))
+                (nhdsWithin 1 (Set.Iio 1)) (nhds √(2 / (Real.pi * Real.exp 1))) ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ δ,
+                    0 < δ ∧
+                      ∀ (σ ρ : ℝ),
+                        0 < σ →
+                          0 < ρ →
+                            1 - δ < GaussianAGRS.noiseRatio σ ρ →
+                              |(1 - GaussianAGRS.noiseRatio σ ρ) *
+                                      (GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0) -
+                                    √(2 / (Real.pi * Real.exp 1))| <
+                                ε) ∧
+            ∀ (C : ℝ),
+              ∃ σ ρ,
+                0 < σ ∧
+                  0 < ρ ∧
+                    ∀ (B : ℕ → Set (Fin 1 → ℝ)),
+                      GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B →
+                        1 + C * GaussianAGRS.klGauss 1 σ ρ 0 < GaussianAGRS.expectedRuntime 1 σ ρ 0 B
+GaussianAGRS.theorem_4_entropy_and_excess_decomposition : ((∀ (σ ρ : ℝ),
+      0 < σ →
+        0 < ρ →
+          ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+            GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
+              MeasureTheory.Integrable
+                  (fun ω => max (↑(GaussianAGRS.crossoverIndex σ ρ) - ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat) 0)
+                  (GaussianAGRS.agrsLaw 1 σ ρ B) ∧
+                MeasureTheory.Integrable
+                    (fun ω => max (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)) 0)
+                    (GaussianAGRS.agrsLaw 1 σ ρ B) ∧
+                  ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ),
+                        max (↑(GaussianAGRS.crossoverIndex σ ρ) - ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat)
+                          0 ∂GaussianAGRS.agrsLaw 1 σ ρ B <
+                      6 ∧
+                    ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ),
+                        max (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ))
+                          0 ∂GaussianAGRS.agrsLaw 1 σ ρ B <
+                      GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 56 / 10) ∧
+    ∀ (σ ρ : ℝ),
+      0 < σ →
+        0 < ρ →
+          ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+            GaussianAGRS.IsBorelFamily 1 B →
+              (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                (∀ (μ : Fin 1 → ℝ),
+                    MeasureTheory.Integrable
+                      (fun ω => |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)|)
+                      (GaussianAGRS.agrsLaw 1 σ ρ (B μ))) ∧
+                  MeasureTheory.Integrable
+                      (fun μ =>
+                        ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ),
+                          |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat -
+                              ↑(GaussianAGRS.crossoverIndex σ ρ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ))
+                      (GaussianAGRS.priorMeasure 1 σ) ∧
+                    ∫ (μ : Fin 1 → ℝ),
+                        ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ),
+                          |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat -
+                              ↑(GaussianAGRS.crossoverIndex σ
+                                  ρ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
+                      126 / 10) ∧
+  ((∀ (σ ρ : ℝ),
+        0 < σ →
+          0 < ρ →
+            ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+              GaussianAGRS.IsBorelFamily 1 B →
+                (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                  GaussianAGRS.margEntropyK 1 σ ρ B < 43 / 10) ∧
+      ∀ (BFam : ℝ → ℝ → (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+        (∀ (σ ρ : ℝ),
+            0 < σ →
+              0 < ρ →
+                GaussianAGRS.IsBorelFamily 1 (BFam σ ρ) ∧
+                  ∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (BFam σ ρ μ)) →
+          sSup {h | ∃ σ ρ, 0 < σ ∧ 0 < ρ ∧ h = GaussianAGRS.margEntropyK 1 σ ρ (BFam σ ρ)} < 43 / 10) ∧
+    (∀ (d : ℕ),
+        1 ≤ d →
+          ∀ (σ ρ : ℝ),
+            0 < σ →
+              0 < ρ →
+                (∀ (μ₀ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+                    GaussianAGRS.IsCoveringEqualMass d σ ρ μ₀ B →
+                      (∀ (j : ℕ), 0 < GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1)) ∧
+                        (∀ᵐ (ω : ℕ → (Fin d → ℝ) × ℝ) ∂GaussianAGRS.agrsLaw d σ ρ B,
+                            ∃ j,
+                              GaussianAGRS.stopTime d σ ρ μ₀ B ω = ↑(j + 1) ∧
+                                GaussianAGRS.algoLevel d σ ρ μ₀ B j <
+                                    GaussianAGRS.densityRatio σ ρ μ₀ (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∧
+                                  GaussianAGRS.outputX d σ ρ μ₀ B ω ∈ B (j + 1) ∧
+                                    GaussianAGRS.algoSurvival d σ ρ μ₀ B (j + 1) ∈ Set.Ioc 0 1 ∧
+                                      GaussianAGRS.acceptProb d σ ρ μ₀ B (j + 1) (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∈
+                                        Set.Ioc 0 1) ∧
+                          (Summable fun j =>
+                              have p := GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1);
+                              if p ≤ 0 then 0 else -p * Real.log p) ∧
+                            MeasureTheory.Integrable
+                                (fun ω =>
+                                  -Real.log
+                                      ((GaussianAGRS.proposalMeasure d σ ρ)
+                                          (B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat)).toReal)
+                                (GaussianAGRS.agrsLaw d σ ρ B) ∧
+                              (Summable fun j =>
+                                  GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1) *
+                                    GaussianAGRS.klMeasures (GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1))
+                                      (GaussianAGRS.targetMeasure d μ₀ ρ)) ∧
+                                MeasureTheory.Integrable
+                                    (fun ω =>
+                                      -Real.log
+                                          (GaussianAGRS.algoSurvival d σ ρ μ₀ B
+                                            (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat))
+                                    (GaussianAGRS.agrsLaw d σ ρ B) ∧
+                                  MeasureTheory.Integrable
+                                      (fun ω =>
+                                        -Real.log
+                                            (GaussianAGRS.acceptProb d σ ρ μ₀ B
+                                              (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat
+                                              (GaussianAGRS.outputX d σ ρ μ₀ B ω)))
+                                      (GaussianAGRS.agrsLaw d σ ρ B) ∧
+                                    0 ≤ GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B ∧
+                                      0 < GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B ∧
+                                        0 < GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B ∧
+                                          GaussianAGRS.condEntropyK d σ ρ μ₀ B +
+                                                GaussianAGRS.expectedNegLogMass d σ ρ μ₀ B -
+                                              GaussianAGRS.klGauss d σ ρ μ₀ =
+                                            GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B +
+                                                GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B +
+                                              GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B) ∧
+                  ∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),
+                    GaussianAGRS.IsBorelFamily d B →
+                      (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →
+                        (Summable fun j =>
+                            have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);
+                            if p ≤ 0 then 0 else -p * Real.log p) ∧
+                          MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ))
+                              (GaussianAGRS.priorMeasure d σ) ∧
+                            MeasureTheory.Integrable
+                                (fun μ =>
+                                  ∑' (j : ℕ),
+                                    have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);
+                                    have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);
+                                    if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))
+                                (GaussianAGRS.priorMeasure d σ) ∧
+                              MeasureTheory.Integrable (fun μ => GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ))
+                                  (GaussianAGRS.priorMeasure d σ) ∧
+                                MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ))
+                                    (GaussianAGRS.priorMeasure d σ) ∧
+                                  MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ))
+                                      (GaussianAGRS.priorMeasure d σ) ∧
+                                    0 ≤ GaussianAGRS.mutualInfoKMu d σ ρ B ∧
+                                      0 ≤
+                                          ∫ (μ : Fin d → ℝ),
+                                            GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
+                                        0 <
+                                            ∫ (μ : Fin d → ℝ),
+                                              GaussianAGRS.expectedNegLogSurv d σ ρ μ
+                                                (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
+                                          0 <
+                                              ∫ (μ : Fin d → ℝ),
+                                                GaussianAGRS.expectedNegLogBeta d σ ρ μ
+                                                  (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
+                                            GaussianAGRS.margEntropyK d σ ρ B +
+                                                  ∫ (μ : Fin d → ℝ),
+                                                    GaussianAGRS.expectedNegLogMass d σ ρ μ
+                                                      (B μ) ∂GaussianAGRS.priorMeasure d σ -
+                                                GaussianAGRS.mutualInfo d σ ρ =
+                                              GaussianAGRS.mutualInfoKMu d σ ρ B +
+                                                    ∫ (μ : Fin d → ℝ),
+                                                      GaussianAGRS.condMutualInfoXK d σ ρ μ
+                                                        (B μ) ∂GaussianAGRS.priorMeasure d σ +
+                                                  ∫ (μ : Fin d → ℝ),
+                                                    GaussianAGRS.expectedNegLogSurv d σ ρ μ
+                                                      (B μ) ∂GaussianAGRS.priorMeasure d σ +
+                                                ∫ (μ : Fin d → ℝ),
+                                                  GaussianAGRS.expectedNegLogBeta d σ ρ μ
+                                                    (B μ) ∂GaussianAGRS.priorMeasure d σ) ∧
+      (∀ (σ ρ : ℝ),
+          0 < σ →
+            0 < ρ →
+              ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
+                GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
+                  GaussianAGRS.klGauss 1 σ ρ μ - 22 / 10 < GaussianAGRS.expectedNegLogMass 1 σ ρ μ B ∧
+                    GaussianAGRS.expectedNegLogMass 1 σ ρ μ B < GaussianAGRS.klGauss 1 σ ρ μ + 55 / 10) ∧
+        ∀ (σ ρ : ℝ),
+          0 < σ →
+            0 < ρ →
+              ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+                GaussianAGRS.IsBorelFamily 1 B →
+                  (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                    GaussianAGRS.mutualInfo 1 σ ρ - 22 / 10 <
+                        ∫ (μ : Fin 1 → ℝ),
+                          GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧
+                      ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
+                          GaussianAGRS.mutualInfo 1 σ ρ + 55 / 10 ∧
+                        GaussianAGRS.mutualInfo 1 σ ρ <
+                            GaussianAGRS.margEntropyK 1 σ ρ B +
+                              ∫ (μ : Fin 1 → ℝ),
+                                GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧
+                          GaussianAGRS.margEntropyK 1 σ ρ B +
+                              ∫ (μ : Fin 1 → ℝ),
+                                GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
+                            GaussianAGRS.mutualInfo 1 σ ρ + 98 / 10
+GaussianAGRS.lemma_5_spherical_mgf_riccati : ∀ (d : ℕ),
+  1 ≤ d →
+    (∀ (z : ℝ),
+        0 < z →
+          deriv (deriv (GaussianAGRS.sphMGF d)) z + (↑d - 1) / z * deriv (GaussianAGRS.sphMGF d) z =
+            GaussianAGRS.sphMGF d z) ∧
+      (GaussianAGRS.sphW d 0 = 0 ∧
+          (∀ (z : ℝ), GaussianAGRS.sphW d (z ^ 2) = z * (deriv (GaussianAGRS.sphMGF d) z / GaussianAGRS.sphMGF d z)) ∧
+            ContDiffOn ℝ ⊤ (fun x => GaussianAGRS.sphF2 d x / GaussianAGRS.sphF1 d x) (Set.Ici 0) ∧
+              GaussianAGRS.sphF2 d 0 / GaussianAGRS.sphF1 d 0 = 1 / ↑d ∧
+                deriv (GaussianAGRS.sphW d) 0 = 1 / ↑d ∧
+                  deriv (deriv (GaussianAGRS.sphW d)) 0 = -2 / (↑d ^ 2 * (↑d + 2)) ∧
+                    ∀ (x : ℝ),
+                      0 ≤ x →
+                        2 * x * deriv (GaussianAGRS.sphW d) x =
+                          x - (↑d - 2) * GaussianAGRS.sphW d x - GaussianAGRS.sphW d x ^ 2) ∧
+        ∀ (x : ℝ),
+          0 < x →
+            0 < GaussianAGRS.sphW d x ∧ 0 < deriv (GaussianAGRS.sphW d) x ∧ deriv (deriv (GaussianAGRS.sphW d)) x < 0
+GaussianAGRS.lemma_6_radius_flow_and_concavity : ∀ (d : ℕ),
+  1 ≤ d →
+    ((∀ (a : ℝ),
+          StrictMonoOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧
+            ContDiffOn ℝ ⊤ (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧
+              Set.BijOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) (Set.Ioo 0 1) ∧
+                (∀ (R : ℝ), 0 < R → GaussianAGRS.stdBallRadius d a (GaussianAGRS.stdBallMass d a R) = R) ∧
+                  ∀ u ∈ Set.Ioo 0 1,
+                    0 < GaussianAGRS.stdBallRadius d a u ∧
+                      GaussianAGRS.stdBallMass d a (GaussianAGRS.stdBallRadius d a u) = u) ∧
+        ContDiffOn ℝ (↑⊤) (fun p => GaussianAGRS.stdBallRadius d p.1 p.2) (Set.univ ×ˢ Set.Ioo 0 1) ∧
+          ∀ (a u : ℝ),
+            u ∈ Set.Ioo 0 1 →
+              HasDerivAt (fun x => GaussianAGRS.stdBallRadius d x u)
+                (deriv (GaussianAGRS.sphMGF d) (a * GaussianAGRS.stdBallRadius d a u) /
+                  GaussianAGRS.sphMGF d (a * GaussianAGRS.stdBallRadius d a u))
+                a) ∧
+      ∀ (a₁ a₂ : ℝ),
+        0 ≤ a₁ →
+          a₁ < a₂ →
+            ContDiffOn ℝ ⊤ (GaussianAGRS.phiTransfer d a₂ a₁) (Set.Ioi 0) ∧
+              ∀ (y₁ : ℝ),
+                0 < y₁ →
+                  1 < deriv (GaussianAGRS.phiTransfer d a₂ a₁) y₁ ∧
+                    deriv (deriv (GaussianAGRS.phiTransfer d a₂ a₁)) y₁ < 0
+GaussianAGRS.lemma_7_post_crossover_mass_bounds : (∀ (t : ℝ),
+    0 < t →
+      t < 1 →
+        StrictMonoOn (GaussianAGRS.scaledStep t) (Set.Ioi 0) ∧
+          ∀ (y : ℝ), 0 < y → y ≤ 1 → y ^ 2 / 3 * (1 - 2 / 3 * y ^ 2) ≤ GaussianAGRS.scaledStep t y ^ 2) ∧
+  ∀ (σ ρ : ℝ),
+    0 < σ →
+      0 < ρ →
+        (∀ (k : ℕ),
+            1 ≤ k →
+              GaussianAGRS.scaledRad σ ρ (k + 1) =
+                GaussianAGRS.scaledStep (GaussianAGRS.noiseRatio σ ρ) (GaussianAGRS.scaledRad σ ρ k)) ∧
+          1 ≤ GaussianAGRS.crossoverIndex σ ρ ∧
+            1 / √2 < GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ∧
+              GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ≤ 2 ∧
+                ∀ (n : ℕ),
+                  3 / 20 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-↑n / 2) <
+                      GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) ∧
+                    GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) <
+                      8 / 5 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-↑n / 2)
+GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
+    1 ≤ d →
+      ∀ (σ ρ : ℝ),
+        0 < σ →
+          0 < ρ →
+            ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+              GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
+                (GaussianAGRS.coupleMeasure d μ ρ) {p | GaussianAGRS.tildeK d σ ρ μ p < ⊤} = 1 ∧
+                  ∀ (j : ℕ) (A : Set (Fin d → ℝ)),
+                    MeasurableSet A →
+                      (GaussianAGRS.coupleMeasure d μ ρ) {p | GaussianAGRS.tildeK d σ ρ μ p = ↑(j + 1) ∧ p.1 ∈ A} =
+                        (GaussianAGRS.agrsLaw d σ ρ B)
+                          {ω | GaussianAGRS.stopTime d σ ρ μ B ω = ↑(j + 1) ∧ GaussianAGRS.outputX d σ ρ μ B ω ∈ A}) ∧
+  ∀ (σ ρ : ℝ),
+    0 < σ →
+      0 < ρ →
+        ∀ (μ : Fin 1 → ℝ),
+          (∀ (j : ℕ), GaussianAGRS.agrsLevel 1 σ ρ μ (j + 1) < 33 / 10 / GaussianAGRS.refMass 1 σ ρ j) ∧
+            (∀ (k : ℕ),
+                1 ≤ k →
+                  k ≤ GaussianAGRS.crossoverIndex σ ρ →
+                    GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤
+                      6 * 3 ^ (-↑(GaussianAGRS.crossoverIndex σ ρ - k) / 2)) ∧
+              ∀ (k : ℕ),
+                1 ≤ k →
+                  GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤
+                    13 * 3 ^ (↑(k - GaussianAGRS.crossoverIndex σ ρ) / 2)
+'GaussianAGRS.acceptProb_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLaw_exact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLaw_isProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLevel_lt_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLevel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLevel_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLevel_one_lt_inv_refMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsLevel_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsSurvival_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsSurvival_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsSurvival_two_and_kl_scale_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrs_large_shift_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.algoLevel_eq_agrsLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.algoSurvival_eq_agrsSurvival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.alphaDensity_eq_acceptProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.alphaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_eq_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_eq_stdBallMass_normShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_radiusInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.ballMass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.betaMoment_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.betaWeight_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.canonBeta_eq_acceptProb_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.closedBallE_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.closedBallE_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.condOutputLaw_eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_partial1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_partial1_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_partial2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_partial2_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_phiTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_sphW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_stdBallMass_oneVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_stdBallRadius_oneVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffAt_stdBallRadius_twoVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiffOn_sphW_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_parametric_intervalIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_parametric_intervalIntegral_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_powerSeriesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_radialKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_sphF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_sphF2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_sphMGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_sphMGFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_stdBallMassC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.contDiff_stdBallMassSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.continuous_agrsLevel_and_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.continuous_densityRatio_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.continuous_normShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.coupleMeasure_isProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.coupleMeasure_tildeK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.coupleMeasure_tildeK_eq_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.crossoverIndex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.denInt_lt_sqrt_pi_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.denInt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.denInt_two_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityPeak_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_eq_peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_eq_peak_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_le_densityPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.densityRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv2_sphW_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv2_sphW_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv_sphMGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv_sphMGF_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv_sphW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.deriv_sphW_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.entropy_le_log_mean_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exists_agrsLevel_exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exists_iterLog_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exists_refMass_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exists_stdBallMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exp_mutualInfo_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exp_neg_gammaRate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exp_neg_ge_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exp_neg_ge_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exp_neg_le_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.expectedRuntime_eq_tsum_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gammaMeasure_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gammaRate_inv_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gammaRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gaussianPDFReal_ratio_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gaussianReal_Icc_eq_sub_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.gaussianReal_map_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_fst_of_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_powerSeriesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_snd_of_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_sphF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_sphMGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_stdBallMassSmooth_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_stdBallMassSmooth_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_stdBallMass_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasDerivAt_stdBallRadius_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.hasFDerivAt_parametric_intervalIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.householderToE1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrableOn_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrable_coord_sq_sub_targetMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrable_klGauss_priorMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrable_log_densityRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrable_log_densityRatio_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integrable_normSq_priorMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_comp_stopTime_eq_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_coord_sq_sub_targetMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_klGauss_eq_mutualInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_klGauss_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_neg_log_Icc_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_normSq_priorMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_pow_four_stdGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_sq_sub_gaussianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.isOpen_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_eq_mutualInfo_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_ge_zero_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_one_eq_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.layerCake_superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_3_3_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_5_spherical_mgf_riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_5_spherical_mgf_riccati_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_6_radius_flow_and_concavity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_6_radius_flow_and_concavity_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_7_post_crossover_mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_7_post_crossover_mass_bounds_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_8_coupling_and_level_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lemma_8_coupling_and_level_bounds_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lintegral_alphaDensity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lintegral_comp_stopTime_eq_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lintegral_gammaPDF_Ioo_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_eq_succ_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.logStar_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_262_add_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_eight_fifths_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_noiseRatio_mul_densityRatio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_one_sub_ge_neg_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_thirteen_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.log_three_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.margEntropyK_le_log_262' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.margPmfK_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurableSet_stopTime_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurableSet_tildeK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_acceptProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_alphaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_alphaDensity_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_comp_stopTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_comp_tildeK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_expectedNegLogBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.measurable_outputX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.mul_log_ge_neg_exp_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.mutualInfoKMu_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.mutualInfo_one_eq_log_inv_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.neg_mul_log_le_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.neg_sum_pmf_mul_log_survival_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.noiseRatio_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.noiseRatio_mul_agrsLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.noiseRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.noiseRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normShift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normShift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_pos_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.normSq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.numInt_gt_denInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.numInt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.one_add_snrRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.one_add_snrRatio_eq_inv_noiseRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.one_sub_noiseRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.partial1_eq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.partial1_partial2_eq_partial2_partial1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.partial2_eq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.phiTransfer_deriv_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.pmfK_eq_sub_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.pmfK_hasSum_and_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.pmfK_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.pos_of_first_zero_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.powerSeriesC_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.priorMeasure_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.priorMeasure_eq_targetMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.priorVar_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_eq_gaussianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_surj_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalCDF1D_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalMeasure_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalMeasure_map_div_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalMeasure_map_radialCDF_eq_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalMeasure_superlevelSet_eq_ballMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalStd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalStd_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.proposalVar_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radialKernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radialPrefactor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radialPrefactor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radiusInv_ballMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radiusInv_eq_stdBallRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radiusInv_eq_stdBallRadius_normShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radiusInv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.radiusInv_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.realBetaIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.rearrangement_ballMass_superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.rearrangement_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.rearrangement_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.rearrangement_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refLevel_eq_agrsLevel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refLevel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refLevel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_asymptotic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_crossover_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_ge_exp_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_lt_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_one_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refMass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_and_refMass_scale_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_eq_superlevelRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_one_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_one_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_sq_le_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refNormRadius_succ_sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refSeq_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.refSuperlevel_eq_closedBallE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledRad_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledRad_crossover_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledRad_one_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledRad_sq_step_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledRad_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledStep_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledStep_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.scaledStep_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.second_central_moment_log_densityRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.snrRatio_eq_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.snrRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_eq_gamma_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF1_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF1_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF2_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF2_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphF2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGFC_ofReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_eq_betaIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_eq_sphF1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_ode_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_riccati_deriv1_of_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_riccati_deriv2_of_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_riccati_of_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphW_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMassC_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_eq_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_stdBallRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallMass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdBallRadius_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdGauss_closedBallE_eq_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.stdGauss_map_normSq_eq_gammaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.strictConvex_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.strictConvex_tangent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.summable_powerSeriesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.summable_sphMGF_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.superlevelRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.superlevelSet_eq_closedBallE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.superlevelSet_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.superlevelSet_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.superlevelSet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_apply_eq_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_closedBallE_eq_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_eq_withDensity_proposalMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_refSuperlevel_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetVar_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.tendsto_stdBallMass_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_part5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_1_rearrangement_and_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_2_contraction_and_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_2_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_2_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_2_part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_iterated_log_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_iterated_log_law_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_3_part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_entropy_and_excess_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_entropy_and_excess_decomposition_proved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GaussianAGRS.theorem_4_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_part3_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_part3_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.theorem_4_part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.tildeK_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.tildeK_eq_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.tildeK_eq_succ_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.transferMap_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.tsum_alphaDensity_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

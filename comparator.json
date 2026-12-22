@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+    "GaussianAGRS.theorem_2_contraction_and_slope",
+    "GaussianAGRS.theorem_3_iterated_log_law",
+    "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+    "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+    "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+    "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+    "GaussianAGRS.lemma_8_coupling_and_level_bounds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

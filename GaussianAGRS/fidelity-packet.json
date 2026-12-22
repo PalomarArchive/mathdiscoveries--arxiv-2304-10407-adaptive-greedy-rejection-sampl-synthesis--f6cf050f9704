@@ -1,0 +1,1174 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.IsBorelFamily",
+      "type": "(d : ℕ) → ((Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) → Prop",
+      "value": "fun (d : ℕ) (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) =>\n  ∀ (j : ℕ), MeasurableSet {p : (Fin d → ℝ) × (Fin d → ℝ) | p.2 ∈ B p.1 (j + 1)}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.IsCoveringEqualMass",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → Prop",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∀ (j : ℕ),\n    MeasurableSet (B (j + 1)) ∧\n      ((GaussianAGRS.proposalMeasure d σ ρ) (B (j + 1))).toReal = GaussianAGRS.refMass d σ ρ j ∧\n        GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊆ B (j + 1)",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∀ (j : ℕ),\n    MeasurableSet (B (j + 1)) ∧\n      ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (B (j + 1))).toReal =\n          GaussianAGRS.refMass d σ ρ j ∧\n        GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊆ B (j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.acceptProb",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℕ → (Fin d → ℝ) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) (x : Fin d → ℝ) =>\n  match k with\n  | 0 => 0\n  | j.succ =>\n    have S := GaussianAGRS.algoSurvival d σ ρ μ B (j + 1);\n    if 0 < S then\n      min\n        (max\n          (((GaussianAGRS.proposalMeasure d σ ρ) (B (j + 1))).toReal *\n              (GaussianAGRS.densityRatio σ ρ μ x - GaussianAGRS.algoLevel d σ ρ μ B j) /\n            S)\n          0)\n        1\n    else 0",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) (x : Fin d → ℝ) =>\n  match k with\n  | 0 => 0\n  | j.succ =>\n    have S := GaussianAGRS.algoSurvival d σ ρ μ B (j + 1);\n    if 0 < S then\n      min\n        (max\n          (((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (B (j + 1))).toReal *\n              (GaussianAGRS.densityRatio σ ρ μ x - GaussianAGRS.algoLevel d σ ρ μ B j) /\n            S)\n          0)\n        1\n    else 0"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.agrsLaw",
+      "type": "(d : ℕ) → ℝ → ℝ → (ℕ → Set (Fin d → ℝ)) → MeasureTheory.Measure (ℕ → (Fin d → ℝ) × ℝ)",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  MeasureTheory.Measure.infinitePi fun (j : ℕ) =>\n    (GaussianAGRS.proposalMeasure d σ ρ)[|B (j + 1)].prod (MeasureTheory.volume.restrict (Set.Icc 0 1))"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.agrsLevel.eq_1",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ), GaussianAGRS.agrsLevel d σ ρ μ 0 = 0"
+        },
+        {
+          "name": "GaussianAGRS.agrsLevel.eq_2",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (k : ℕ), GaussianAGRS.agrsLevel d σ ρ μ k.succ = GaussianAGRS.agrsLevel d σ ρ μ k + GaussianAGRS.survivalAt d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ k) / GaussianAGRS.refMass d σ ρ k"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.agrsLevel",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (x : ℕ) => Nat.brecOn x (GaussianAGRS.agrsLevel._f d σ ρ μ)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.agrsSurvival",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (x : ℕ) =>\n  match x with\n  | 0 => 1\n  | k.succ => GaussianAGRS.survivalAt d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ k)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.algoLevel.eq_1",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.algoLevel d σ ρ μ B 0 = 0"
+        },
+        {
+          "name": "GaussianAGRS.algoLevel.eq_2",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ), GaussianAGRS.algoLevel d σ ρ μ B k.succ = GaussianAGRS.algoLevel d σ ρ μ B k + GaussianAGRS.survivalAt d σ ρ μ (GaussianAGRS.algoLevel d σ ρ μ B k) / ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (B (k + 1))).toReal"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.algoLevel",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (x : ℕ) =>\n  Nat.brecOn x (GaussianAGRS.algoLevel._f d σ ρ μ B)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.algoSurvival",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (x : ℕ) =>\n  match x with\n  | 0 => 1\n  | k.succ => GaussianAGRS.survivalAt d σ ρ μ (GaussianAGRS.algoLevel d σ ρ μ B k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.ballConst",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) => (↑d / 2) ^ (↑d / 2) / Real.Gamma (↑d / 2 + 1)",
+      "value_typed": "fun (d : ℕ) => ((↑d : ℝ) / 2) ^ ((↑d : ℝ) / 2) / Real.Gamma ((↑d : ℝ) / 2 + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.ballMass",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (R : ℝ) =>\n  ((GaussianAGRS.proposalMeasure d σ ρ)\n      (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) (GaussianAGRS.proposalStd σ ρ * R))).toReal",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (R : ℝ) =>\n  ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal)\n      (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) (GaussianAGRS.proposalStd σ ρ * R))).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.closedBallE",
+      "type": "{d : ℕ} → (Fin d → ℝ) → ℝ → Set (Fin d → ℝ)",
+      "value": "fun {d : ℕ} (c : Fin d → ℝ) (R : ℝ) => {x : Fin d → ℝ | GaussianAGRS.normSq (x - c) ≤ R ^ 2}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.condEntropyK",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∑' (j : ℕ),\n    have p := GaussianAGRS.pmfK d σ ρ μ B (j + 1);\n    if p ≤ 0 then 0 else -p * Real.log p"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.condMutualInfoXK",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∑' (j : ℕ),\n    GaussianAGRS.pmfK d σ ρ μ B (j + 1) *\n      GaussianAGRS.klMeasures (GaussianAGRS.condOutputLaw d σ ρ μ B (j + 1)) (GaussianAGRS.targetMeasure d μ ρ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.condOutputLaw",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℕ → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) =>\n  MeasureTheory.Measure.map (GaussianAGRS.outputX d σ ρ μ B)\n    (GaussianAGRS.agrsLaw d σ ρ B)[|{ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = ↑k}]",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) =>\n  MeasureTheory.Measure.map (GaussianAGRS.outputX d σ ρ μ B)\n    (GaussianAGRS.agrsLaw d σ ρ B)[|{ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = (↑k : ℕ∞)}]"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.coupleMeasure",
+      "type": "(d : ℕ) → (Fin d → ℝ) → ℝ → MeasureTheory.Measure ((Fin d → ℝ) × ℝ)",
+      "value": "fun (d : ℕ) (μ : Fin d → ℝ) (ρ : ℝ) =>\n  (GaussianAGRS.targetMeasure d μ ρ).prod (MeasureTheory.volume.restrict (Set.Icc 0 1))"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.crossoverIndex",
+      "type": "ℝ → ℝ → ℕ",
+      "value": "fun (σ ρ : ℝ) => sInf {j : ℕ | 1 ≤ j ∧ GaussianAGRS.refNormRadius 1 σ ρ j ≤ 2 * GaussianAGRS.noiseRatio σ ρ}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.denInt",
+      "type": "ℝ → ℝ",
+      "value": "fun (y : ℝ) => ∫ (u : ℝ) in 0..y, Real.exp (-u ^ 2 / 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "GaussianAGRS.densityPeak.eq_1",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ), GaussianAGRS.densityPeak d σ ρ μ = (1 + GaussianAGRS.snrRatio σ ρ) ^ ((↑d : ℝ) / 2) * Real.exp (GaussianAGRS.normSq μ / (2 * σ ^ 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.densityPeak",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) =>\n  (1 + GaussianAGRS.snrRatio σ ρ) ^ (↑d / 2) * Real.exp (GaussianAGRS.normSq μ / (2 * σ ^ 2))",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) =>\n  (1 + GaussianAGRS.snrRatio σ ρ) ^ ((↑d : ℝ) / 2) * Real.exp (GaussianAGRS.normSq μ / (2 * σ ^ 2))"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.densityRatio",
+      "type": "{d : ℕ} → ℝ → ℝ → (Fin d → ℝ) → (Fin d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (σ ρ : ℝ) (μ x : Fin d → ℝ) =>\n  GaussianAGRS.densityPeak d σ ρ μ *\n    Real.exp (-GaussianAGRS.normSq (x - GaussianAGRS.modeCenter σ ρ μ) / (2 * (ρ ^ 2 * (σ ^ 2 + ρ ^ 2) / σ ^ 2)))"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.expectedNegLogBeta",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ),\n    -Real.log\n        (GaussianAGRS.acceptProb d σ ρ μ B (GaussianAGRS.stopTime d σ ρ μ B ω).toNat\n          (GaussianAGRS.outputX d σ ρ μ B ω)) ∂GaussianAGRS.agrsLaw d σ ρ B"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.expectedNegLogMass",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ),\n    -Real.log\n        ((GaussianAGRS.proposalMeasure d σ ρ)\n            (B (GaussianAGRS.stopTime d σ ρ μ B ω).toNat)).toReal ∂GaussianAGRS.agrsLaw d σ ρ B",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ),\n    -Real.log\n        ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal)\n            (B (GaussianAGRS.stopTime d σ ρ μ B ω).toNat)).toReal ∂GaussianAGRS.agrsLaw d σ ρ B"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.expectedNegLogSurv",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ),\n    -Real.log\n        (GaussianAGRS.algoSurvival d σ ρ μ B (GaussianAGRS.stopTime d σ ρ μ B ω).toNat) ∂GaussianAGRS.agrsLaw d σ ρ B"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.expectedRuntime",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ), ↑(GaussianAGRS.stopTime d σ ρ μ B ω).toNat ∂GaussianAGRS.agrsLaw d σ ρ B",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) =>\n  ∫ (ω : ℕ → (Fin d → ℝ) × ℝ), (↑(GaussianAGRS.stopTime d σ ρ μ B ω).toNat : ℝ) ∂GaussianAGRS.agrsLaw d σ ρ B"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.gammaRate",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) => ↑d / 2 * Real.log (1 + 2 / ↑d)",
+      "value_typed": "fun (d : ℕ) => (↑d : ℝ) / 2 * Real.log (1 + 2 / (↑d : ℝ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.iterLog.eq_1",
+          "statement": "∀ (x : ℝ), GaussianAGRS.iterLog 0 x = x"
+        },
+        {
+          "name": "GaussianAGRS.iterLog.eq_2",
+          "statement": "∀ (x : ℝ) (n : ℕ), GaussianAGRS.iterLog n.succ x = GaussianAGRS.iterLog n (Real.log x)"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.iterLog",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (x : ℕ) (x_1 : ℝ) => Nat.brecOn (motive := fun (x : ℕ) => ℝ → ℝ) x GaussianAGRS.iterLog._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.klGauss",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) =>\n  ∫ (x : Fin d → ℝ), Real.log (GaussianAGRS.densityRatio σ ρ μ x) ∂GaussianAGRS.targetMeasure d μ ρ"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.klMeasures",
+      "type": "{d : ℕ} → MeasureTheory.Measure (Fin d → ℝ) → MeasureTheory.Measure (Fin d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (ν μ : MeasureTheory.Measure (Fin d → ℝ)) => ∫ (x : Fin d → ℝ), Real.log (ν.rnDeriv μ x).toReal ∂ν"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.logStar",
+      "type": "ℝ → ℕ",
+      "value": "fun (x : ℝ) => sInf {n : ℕ | GaussianAGRS.iterLog n x ≤ 1}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.margEntropyK",
+      "type": "(d : ℕ) → ℝ → ℝ → ((Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) =>\n  ∑' (j : ℕ),\n    have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n    if p ≤ 0 then 0 else -p * Real.log p"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.margPmfK",
+      "type": "(d : ℕ) → ℝ → ℝ → ((Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) (k : ℕ) =>\n  ∫ (μ : Fin d → ℝ), GaussianAGRS.pmfK d σ ρ μ (B μ) k ∂GaussianAGRS.priorMeasure d σ"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.modeCenter",
+      "type": "{d : ℕ} → ℝ → ℝ → (Fin d → ℝ) → Fin d → ℝ",
+      "value": "fun {d : ℕ} (σ ρ : ℝ) (μ : Fin d → ℝ) (i : Fin d) => (σ ^ 2 + ρ ^ 2) / σ ^ 2 * μ i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.mutualInfo",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) => ↑d / 2 * Real.log (1 + GaussianAGRS.snrRatio σ ρ)",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) => (↑d : ℝ) / 2 * Real.log (1 + GaussianAGRS.snrRatio σ ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.mutualInfoKMu",
+      "type": "(d : ℕ) → ℝ → ℝ → ((Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)) =>\n  ∫ (μ : Fin d → ℝ),\n    ∑' (j : ℕ),\n      have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);\n      have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n      if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q) ∂GaussianAGRS.priorMeasure d σ"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.noiseRatio",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ ρ : ℝ) => ρ / GaussianAGRS.proposalStd σ ρ"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.normSq",
+      "type": "{d : ℕ} → (Fin d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (x : Fin d → ℝ) => ∑ i : Fin d, x i ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.numInt",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (t y : ℝ) => ∫ (u : ℝ) in 0..y, Real.exp (-(t * u) ^ 2 / 2)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.outputX",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → (ℕ → (Fin d → ℝ) × ℝ) → Fin d → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (ω : ℕ → (Fin d → ℝ) × ℝ) =>\n  match (motive := ℕ∞ → Fin d → ℝ) GaussianAGRS.stopTime d σ ρ μ B ω with\n  | some k =>\n    match (motive := ℕ → Fin d → ℝ) k with\n    | 0 => 0\n    | j.succ => (ω j).1\n  | none => 0"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.phiTransfer",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (a₂ a₁ y₁ : ℝ) => GaussianAGRS.stdBallRadius d a₂ (GaussianAGRS.stdBallMass d a₁ √y₁) ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.pmfK",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) =>\n  ((GaussianAGRS.agrsLaw d σ ρ B) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = ↑k}).toReal",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (k : ℕ) =>\n  ((GaussianAGRS.agrsLaw d σ ρ B : Set (ℕ → (Fin d → ℝ) × ℝ) → ENNReal)\n      {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = (↑k : ℕ∞)}).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.priorMeasure",
+      "type": "(d : ℕ) → ℝ → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) (σ : ℝ) => MeasureTheory.Measure.pi fun (x : Fin d) => ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.proposalCDF1D",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (σ ρ x : ℝ) => ((ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2 + ρ ^ 2, ⋯⟩) (Set.Iic x)).toReal",
+      "value_typed": "fun (σ ρ x : ℝ) => ((ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2 + ρ ^ 2, ⋯⟩ : Set ℝ → ENNReal) (Set.Iic x)).toReal"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.proposalMeasure.eq_1",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ), GaussianAGRS.proposalMeasure d σ ρ = MeasureTheory.Measure.pi fun (x : Fin d) => ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2 + ρ ^ 2, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.proposalMeasure",
+      "type": "(d : ℕ) → ℝ → ℝ → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) => MeasureTheory.Measure.pi fun (x : Fin d) => ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2 + ρ ^ 2, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.proposalStd",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ ρ : ℝ) => √(σ ^ 2 + ρ ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.radiusInv",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (u : ℝ) => sInf {R : ℝ | 0 ≤ R ∧ u ≤ GaussianAGRS.ballMass d σ ρ μ R}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.rearrangement",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (u : ℝ) =>\n  GaussianAGRS.densityPeak d σ ρ μ * Real.exp (-(GaussianAGRS.snrRatio σ ρ / 2) * GaussianAGRS.radiusInv d σ ρ μ u ^ 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.refLevel.eq_1",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ), GaussianAGRS.refLevel d σ ρ 0 = 0"
+        },
+        {
+          "name": "GaussianAGRS.refLevel.eq_2",
+          "statement": "∀ (d : ℕ) (σ ρ : ℝ) (k : ℕ), GaussianAGRS.refLevel d σ ρ k.succ = GaussianAGRS.refLevel d σ ρ k + GaussianAGRS.survivalAt d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k) / ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k))).toReal"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.refLevel",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (x : ℕ) => Nat.brecOn x (GaussianAGRS.refLevel._f d σ ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.refMass",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (k : ℕ) =>\n  ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k))).toReal",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (k : ℕ) =>\n  ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal)\n      (GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k))).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.refNormRadius",
+      "type": "ℕ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (k : ℕ) =>\n  √(2 / GaussianAGRS.snrRatio σ ρ * Real.log (GaussianAGRS.densityPeak d σ ρ 0 / GaussianAGRS.refLevel d σ ρ k))"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.scaledRad",
+      "type": "ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (σ ρ : ℝ) (k : ℕ) => GaussianAGRS.refNormRadius 1 σ ρ k / GaussianAGRS.noiseRatio σ ρ"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.scaledStep",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (t y : ℝ) => √(2 / (1 - t ^ 2) * Real.log (GaussianAGRS.numInt t y / GaussianAGRS.denInt y))"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.shiftedCDFSet.eq_1",
+          "statement": "∀ (σ ρ c : ℝ) (A : Set (Fin 1 → ℝ)), GaussianAGRS.shiftedCDFSet σ ρ c A = {x : Fin 1 → ℝ | ∃ y ∈ A, GaussianAGRS.proposalCDF1D σ ρ (x 0) = c + GaussianAGRS.proposalCDF1D σ ρ (y 0)}"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.shiftedCDFSet",
+      "type": "ℝ → ℝ → ℝ → Set (Fin 1 → ℝ) → Set (Fin 1 → ℝ)",
+      "value": "fun (σ ρ c : ℝ) (A : Set (Fin 1 → ℝ)) =>\n  {x : Fin 1 → ℝ | ∃ y ∈ A, GaussianAGRS.proposalCDF1D σ ρ (x 0) = c + GaussianAGRS.proposalCDF1D σ ρ (y 0)}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.snrRatio",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ ρ : ℝ) => σ ^ 2 / ρ ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.sphCoeff",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (d n : ℕ) => ∏ j ∈ Finset.range n, (2 * ↑j + 1) / (↑d + 2 * ↑j)",
+      "value_typed": "fun (d n : ℕ) => ∏ j ∈ Finset.range n, (2 * (↑j : ℝ) + 1) / ((↑d : ℝ) + 2 * (↑j : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.sphF1",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (x : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d n / ↑(2 * n).factorial * x ^ n",
+      "value_typed": "fun (d : ℕ) (x : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d n / (↑(2 * n).factorial : ℝ) * x ^ n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.sphF2",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (x : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d (n + 1) / ↑(2 * n + 1).factorial * x ^ n",
+      "value_typed": "fun (d : ℕ) (x : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d (n + 1) / (↑(2 * n + 1).factorial : ℝ) * x ^ n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.sphMGF",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (z : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d n / ↑(2 * n).factorial * z ^ (2 * n)",
+      "value_typed": "fun (d : ℕ) (z : ℝ) => ∑' (n : ℕ), GaussianAGRS.sphCoeff d n / (↑(2 * n).factorial : ℝ) * z ^ (2 * n)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.sphW",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (x : ℝ) => x * (GaussianAGRS.sphF2 d x / GaussianAGRS.sphF1 d x)"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.stdBallMass",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (a R : ℝ) =>\n  ((GaussianAGRS.stdGauss d) (GaussianAGRS.closedBallE (fun (i : Fin d) => if ↑i = 0 then a else 0) R)).toReal",
+      "value_typed": "fun (d : ℕ) (a R : ℝ) =>\n  ((GaussianAGRS.stdGauss d : Set (Fin d → ℝ) → ENNReal)\n      (GaussianAGRS.closedBallE (fun (i : Fin d) => if (↑i : ℕ) = 0 then a else 0) R)).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.stdBallRadius",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (a u : ℝ) => sInf {R : ℝ | 0 ≤ R ∧ u ≤ GaussianAGRS.stdBallMass d a R}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.stdGauss",
+      "type": "(d : ℕ) → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) => MeasureTheory.Measure.pi fun (x : Fin d) => ProbabilityTheory.gaussianReal 0 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.stopTime",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (ℕ → Set (Fin d → ℝ)) → (ℕ → (Fin d → ℝ) × ℝ) → ℕ∞",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (ω : ℕ → (Fin d → ℝ) × ℝ) =>\n  sInf {k : ℕ∞ | ∃ (j : ℕ), k = ↑(j + 1) ∧ (ω j).2 ≤ GaussianAGRS.acceptProb d σ ρ μ B (j + 1) (ω j).1}",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (ω : ℕ → (Fin d → ℝ) × ℝ) =>\n  sInf {k : ℕ∞ | ∃ (j : ℕ), k = (↑(j + 1) : ℕ∞) ∧ (ω j).2 ≤ GaussianAGRS.acceptProb d σ ρ μ B (j + 1) (ω j).1}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.superlevelSet",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ → Set (Fin d → ℝ)",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (L : ℝ) => {x : Fin d → ℝ | L ≤ GaussianAGRS.densityRatio σ ρ μ x}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.survivalAt",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (L : ℝ) =>\n  ((GaussianAGRS.targetMeasure d μ ρ) (GaussianAGRS.superlevelSet d σ ρ μ L)).toReal -\n    L * ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ μ L)).toReal",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (L : ℝ) =>\n  ((GaussianAGRS.targetMeasure d μ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ L)).toReal -\n    L * ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ L)).toReal"
+    },
+    {
+      "equations": [
+        {
+          "name": "GaussianAGRS.targetMeasure.eq_1",
+          "statement": "∀ (d : ℕ) (μ : Fin d → ℝ) (ρ : ℝ), GaussianAGRS.targetMeasure d μ ρ = MeasureTheory.Measure.pi fun (i : Fin d) => ProbabilityTheory.gaussianReal (μ i) ⟨ρ ^ 2, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.targetMeasure",
+      "type": "(d : ℕ) → (Fin d → ℝ) → ℝ → MeasureTheory.Measure (Fin d → ℝ)",
+      "value": "fun (d : ℕ) (μ : Fin d → ℝ) (ρ : ℝ) =>\n  MeasureTheory.Measure.pi fun (i : Fin d) => ProbabilityTheory.gaussianReal (μ i) ⟨ρ ^ 2, ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "GaussianAGRS.tildeK",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (Fin d → ℝ) × ℝ → ℕ∞",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (p : (Fin d → ℝ) × ℝ) =>\n  sInf\n    {k : ℕ∞ |\n      ∃ (j : ℕ), k = ↑(j + 1) ∧ p.2 * GaussianAGRS.densityRatio σ ρ μ p.1 ≤ GaussianAGRS.agrsLevel d σ ρ μ (j + 1)}",
+      "value_typed": "fun (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (p : (Fin d → ℝ) × ℝ) =>\n  sInf\n    {k : ℕ∞ |\n      ∃ (j : ℕ),\n        k = (↑(j + 1) : ℕ∞) ∧ p.2 * GaussianAGRS.densityRatio σ ρ μ p.1 ≤ GaussianAGRS.agrsLevel d σ ρ μ (j + 1)}"
+    },
+    {
+      "kind": "def",
+      "name": "GaussianAGRS.transferMap",
+      "type": "(d : ℕ) → ℝ → ℝ → (Fin d → ℝ) → (Fin d → ℝ) → ℝ → ℝ",
+      "value": "fun (d : ℕ) (σ ρ : ℝ) (μ₂ μ₁ : Fin d → ℝ) (x : ℝ) =>\n  GaussianAGRS.rearrangement d σ ρ μ₂\n    (GaussianAGRS.ballMass d σ ρ μ₁ √(2 / GaussianAGRS.snrRatio σ ρ * Real.log (GaussianAGRS.densityPeak d σ ρ μ₁ / x)))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GaussianAGRS.IsCoveringEqualMass",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.acceptProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.acceptProb",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.ballConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.ballMass",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.condEntropyK",
+      "details": [
+        "Real.log",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.condMutualInfoXK",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.crossoverIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.denInt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.denInt",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.densityPeak",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.densityRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogBeta",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogMass",
+      "details": [
+        "ENNReal.toReal",
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.expectedNegLogSurv",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.expectedRuntime",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.gammaRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.gammaRate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.klGauss",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.klMeasures",
+      "details": [
+        "ENNReal.toReal",
+        "MeasureTheory.integral",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GaussianAGRS.logStar",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.margEntropyK",
+      "details": [
+        "Real.log",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.margPmfK",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.modeCenter",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfo",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfoKMu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.mutualInfoKMu",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.noiseRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.numInt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.numInt",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.phiTransfer",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.pmfK",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.proposalCDF1D",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.proposalStd",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.radiusInv",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.rearrangement",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.refMass",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.refNormRadius",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.refNormRadius",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.scaledRad",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.scaledStep",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.scaledStep",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.snrRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.sphCoeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.sphF1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.sphF1",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.sphF2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.sphF2",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.sphMGF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.sphMGF",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.sphW",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.stdBallMass",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.stdBallRadius",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.stopTime",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.survivalAt",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "details": [
+        "ENNReal.toReal",
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "details": [
+        "ENNReal.toReal",
+        "MeasureTheory.integral",
+        "Real.log",
+        "SupSet.sSup",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.tildeK",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GaussianAGRS.transferMap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GaussianAGRS.transferMap",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "statement": "∀ (d : ℕ), 1 ≤ d → (∀ (z : ℝ), 0 < z → deriv (deriv (GaussianAGRS.sphMGF d)) z + (↑d - 1) / z * deriv (GaussianAGRS.sphMGF d) z = GaussianAGRS.sphMGF d z) ∧ (GaussianAGRS.sphW d 0 = 0 ∧ (∀ (z : ℝ), GaussianAGRS.sphW d (z ^ 2) = z * (deriv (GaussianAGRS.sphMGF d) z / GaussianAGRS.sphMGF d z)) ∧ ContDiffOn ℝ ⊤ (fun (x : ℝ) => GaussianAGRS.sphF2 d x / GaussianAGRS.sphF1 d x) (Set.Ici 0) ∧ GaussianAGRS.sphF2 d 0 / GaussianAGRS.sphF1 d 0 = 1 / ↑d ∧ deriv (GaussianAGRS.sphW d) 0 = 1 / ↑d ∧ deriv (deriv (GaussianAGRS.sphW d)) 0 = -2 / (↑d ^ 2 * (↑d + 2)) ∧ ∀ (x : ℝ), 0 ≤ x → 2 * x * deriv (GaussianAGRS.sphW d) x = x - (↑d - 2) * GaussianAGRS.sphW d x - GaussianAGRS.sphW d x ^ 2) ∧ ∀ (x : ℝ), 0 < x → 0 < GaussianAGRS.sphW d x ∧ 0 < deriv (GaussianAGRS.sphW d) x ∧ deriv (deriv (GaussianAGRS.sphW d)) x < 0",
+      "statement_sha256": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
+      "statement_typed": "∀ (d : ℕ), 1 ≤ d → (∀ (z : ℝ), 0 < z → deriv (deriv (GaussianAGRS.sphMGF d)) z + ((↑d : ℝ) - 1) / z * deriv (GaussianAGRS.sphMGF d) z = GaussianAGRS.sphMGF d z) ∧ (GaussianAGRS.sphW d 0 = 0 ∧ (∀ (z : ℝ), GaussianAGRS.sphW d (z ^ 2) = z * (deriv (GaussianAGRS.sphMGF d) z / GaussianAGRS.sphMGF d z)) ∧ ContDiffOn ℝ ⊤ (fun (x : ℝ) => GaussianAGRS.sphF2 d x / GaussianAGRS.sphF1 d x) (Set.Ici 0) ∧ GaussianAGRS.sphF2 d 0 / GaussianAGRS.sphF1 d 0 = 1 / (↑d : ℝ) ∧ deriv (GaussianAGRS.sphW d) 0 = 1 / (↑d : ℝ) ∧ deriv (deriv (GaussianAGRS.sphW d)) 0 = -2 / ((↑d : ℝ) ^ 2 * ((↑d : ℝ) + 2)) ∧ ∀ (x : ℝ), 0 ≤ x → 2 * x * deriv (GaussianAGRS.sphW d) x = x - ((↑d : ℝ) - 2) * GaussianAGRS.sphW d x - GaussianAGRS.sphW d x ^ 2) ∧ ∀ (x : ℝ), 0 < x → 0 < GaussianAGRS.sphW d x ∧ 0 < deriv (GaussianAGRS.sphW d) x ∧ deriv (deriv (GaussianAGRS.sphW d)) x < 0"
+    },
+    {
+      "name": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "statement": "∀ (d : ℕ), 1 ≤ d → ((∀ (a : ℝ), StrictMonoOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧ ContDiffOn ℝ ⊤ (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧ Set.BijOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) (Set.Ioo 0 1) ∧ (∀ (R : ℝ), 0 < R → GaussianAGRS.stdBallRadius d a (GaussianAGRS.stdBallMass d a R) = R) ∧ ∀ u ∈ Set.Ioo 0 1, 0 < GaussianAGRS.stdBallRadius d a u ∧ GaussianAGRS.stdBallMass d a (GaussianAGRS.stdBallRadius d a u) = u) ∧ ContDiffOn ℝ (↑⊤) (fun (p : ℝ × ℝ) => GaussianAGRS.stdBallRadius d p.1 p.2) (Set.univ ×ˢ Set.Ioo 0 1) ∧ ∀ (a u : ℝ), u ∈ Set.Ioo 0 1 → HasDerivAt (fun (x : ℝ) => GaussianAGRS.stdBallRadius d x u) (deriv (GaussianAGRS.sphMGF d) (a * GaussianAGRS.stdBallRadius d a u) / GaussianAGRS.sphMGF d (a * GaussianAGRS.stdBallRadius d a u)) a) ∧ ∀ (a₁ a₂ : ℝ), 0 ≤ a₁ → a₁ < a₂ → ContDiffOn ℝ ⊤ (GaussianAGRS.phiTransfer d a₂ a₁) (Set.Ioi 0) ∧ ∀ (y₁ : ℝ), 0 < y₁ → 1 < deriv (GaussianAGRS.phiTransfer d a₂ a₁) y₁ ∧ deriv (deriv (GaussianAGRS.phiTransfer d a₂ a₁)) y₁ < 0",
+      "statement_sha256": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
+      "statement_typed": "∀ (d : ℕ), 1 ≤ d → ((∀ (a : ℝ), StrictMonoOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧ ContDiffOn ℝ ⊤ (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) ∧ Set.BijOn (GaussianAGRS.stdBallMass d a) (Set.Ioi 0) (Set.Ioo 0 1) ∧ (∀ (R : ℝ), 0 < R → GaussianAGRS.stdBallRadius d a (GaussianAGRS.stdBallMass d a R) = R) ∧ ∀ u ∈ Set.Ioo 0 1, 0 < GaussianAGRS.stdBallRadius d a u ∧ GaussianAGRS.stdBallMass d a (GaussianAGRS.stdBallRadius d a u) = u) ∧ ContDiffOn ℝ (↑⊤ : WithTop ℕ∞) (fun (p : ℝ × ℝ) => GaussianAGRS.stdBallRadius d p.1 p.2) (Set.univ ×ˢ Set.Ioo 0 1) ∧ ∀ (a u : ℝ), u ∈ Set.Ioo 0 1 → HasDerivAt (fun (x : ℝ) => GaussianAGRS.stdBallRadius d x u) (deriv (GaussianAGRS.sphMGF d) (a * GaussianAGRS.stdBallRadius d a u) / GaussianAGRS.sphMGF d (a * GaussianAGRS.stdBallRadius d a u)) a) ∧ ∀ (a₁ a₂ : ℝ), 0 ≤ a₁ → a₁ < a₂ → ContDiffOn ℝ ⊤ (GaussianAGRS.phiTransfer d a₂ a₁) (Set.Ioi 0) ∧ ∀ (y₁ : ℝ), 0 < y₁ → 1 < deriv (GaussianAGRS.phiTransfer d a₂ a₁) y₁ ∧ deriv (deriv (GaussianAGRS.phiTransfer d a₂ a₁)) y₁ < 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "statement": "(∀ (t : ℝ), 0 < t → t < 1 → StrictMonoOn (GaussianAGRS.scaledStep t) (Set.Ioi 0) ∧ ∀ (y : ℝ), 0 < y → y ≤ 1 → y ^ 2 / 3 * (1 - 2 / 3 * y ^ 2) ≤ GaussianAGRS.scaledStep t y ^ 2) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → (∀ (k : ℕ), 1 ≤ k → GaussianAGRS.scaledRad σ ρ (k + 1) = GaussianAGRS.scaledStep (GaussianAGRS.noiseRatio σ ρ) (GaussianAGRS.scaledRad σ ρ k)) ∧ 1 ≤ GaussianAGRS.crossoverIndex σ ρ ∧ 1 / √2 < GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ∧ GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ≤ 2 ∧ ∀ (n : ℕ), 3 / 20 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-↑n / 2) < GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) ∧ GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) < 8 / 5 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-↑n / 2)",
+      "statement_sha256": "61a7587462f8a0b8ad5ff7c910d15ac59ed64f90b40ef7bee3ae020b1d09df2a",
+      "statement_typed": "(∀ (t : ℝ), 0 < t → t < 1 → StrictMonoOn (GaussianAGRS.scaledStep t) (Set.Ioi 0) ∧ ∀ (y : ℝ), 0 < y → y ≤ 1 → y ^ 2 / 3 * (1 - 2 / 3 * y ^ 2) ≤ GaussianAGRS.scaledStep t y ^ 2) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → (∀ (k : ℕ), 1 ≤ k → GaussianAGRS.scaledRad σ ρ (k + 1) = GaussianAGRS.scaledStep (GaussianAGRS.noiseRatio σ ρ) (GaussianAGRS.scaledRad σ ρ k)) ∧ 1 ≤ GaussianAGRS.crossoverIndex σ ρ ∧ 1 / √2 < GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ∧ GaussianAGRS.scaledRad σ ρ (GaussianAGRS.crossoverIndex σ ρ) ≤ 2 ∧ ∀ (n : ℕ), 3 / 20 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-(↑n : ℝ) / 2) < GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) ∧ GaussianAGRS.refMass 1 σ ρ (GaussianAGRS.crossoverIndex σ ρ + n) < 8 / 5 * GaussianAGRS.noiseRatio σ ρ * 3 ^ (-(↑n : ℝ) / 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
+      "statement": "(∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → (GaussianAGRS.coupleMeasure d μ ρ) {p : (Fin d → ℝ) × ℝ | GaussianAGRS.tildeK d σ ρ μ p < ⊤} = 1 ∧ ∀ (j : ℕ) (A : Set (Fin d → ℝ)), MeasurableSet A → (GaussianAGRS.coupleMeasure d μ ρ) {p : (Fin d → ℝ) × ℝ | GaussianAGRS.tildeK d σ ρ μ p = ↑(j + 1) ∧ p.1 ∈ A} = (GaussianAGRS.agrsLaw d σ ρ B) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = ↑(j + 1) ∧ GaussianAGRS.outputX d σ ρ μ B ω ∈ A}) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ), (∀ (j : ℕ), GaussianAGRS.agrsLevel 1 σ ρ μ (j + 1) < 33 / 10 / GaussianAGRS.refMass 1 σ ρ j) ∧ (∀ (k : ℕ), 1 ≤ k → k ≤ GaussianAGRS.crossoverIndex σ ρ → GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤ 6 * 3 ^ (-↑(GaussianAGRS.crossoverIndex σ ρ - k) / 2)) ∧ ∀ (k : ℕ), 1 ≤ k → GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤ 13 * 3 ^ (↑(k - GaussianAGRS.crossoverIndex σ ρ) / 2)",
+      "statement_sha256": "a21f5351320fed67a857d75896e115f2337c68f23448383e86290efc6cd19129",
+      "statement_typed": "(∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → (GaussianAGRS.coupleMeasure d μ ρ : Set ((Fin d → ℝ) × ℝ) → ENNReal) {p : (Fin d → ℝ) × ℝ | GaussianAGRS.tildeK d σ ρ μ p < ⊤} = 1 ∧ ∀ (j : ℕ) (A : Set (Fin d → ℝ)), MeasurableSet A → (GaussianAGRS.coupleMeasure d μ ρ : Set ((Fin d → ℝ) × ℝ) → ENNReal) {p : (Fin d → ℝ) × ℝ | GaussianAGRS.tildeK d σ ρ μ p = (↑(j + 1) : ℕ∞) ∧ p.1 ∈ A} = (GaussianAGRS.agrsLaw d σ ρ B : Set (ℕ → (Fin d → ℝ) × ℝ) → ENNReal) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω = (↑(j + 1) : ℕ∞) ∧ GaussianAGRS.outputX d σ ρ μ B ω ∈ A}) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ), (∀ (j : ℕ), GaussianAGRS.agrsLevel 1 σ ρ μ (j + 1) < 33 / 10 / GaussianAGRS.refMass 1 σ ρ j) ∧ (∀ (k : ℕ), 1 ≤ k → k ≤ GaussianAGRS.crossoverIndex σ ρ → GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤ 6 * 3 ^ (-(↑(GaussianAGRS.crossoverIndex σ ρ - k) : ℝ) / 2)) ∧ ∀ (k : ℕ), 1 ≤ k → GaussianAGRS.noiseRatio σ ρ * GaussianAGRS.agrsLevel 1 σ ρ μ k ≤ 13 * 3 ^ ((↑(k - GaussianAGRS.crossoverIndex σ ρ) : ℝ) / 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "statement": "∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → (∀ (μ₁ μ₂ : Fin d → ℝ), GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ → ContDiffOn ℝ ⊤ (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧ StrictMonoOn (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧ StrictConvexOn ℝ (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) ∧ ∀ x ∈ Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁), 0 < deriv (deriv (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)) x) ∧ ((∀ (k : ℕ), GaussianAGRS.refLevel d σ ρ k < GaussianAGRS.refLevel d σ ρ (k + 1) ∧ GaussianAGRS.refLevel d σ ρ (k + 1) < GaussianAGRS.densityPeak d σ ρ 0 ∧ 0 < GaussianAGRS.refMass d σ ρ (k + 1) ∧ GaussianAGRS.refMass d σ ρ (k + 1) < GaussianAGRS.refMass d σ ρ k ∧ 0 < GaussianAGRS.agrsSurvival d σ ρ 0 (k + 1)) ∧ ∀ (k : ℕ) (μ μ₁ μ₂ : Fin d → ℝ), 1 ≤ k → GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ → 0 < GaussianAGRS.agrsLevel d σ ρ μ k ∧ GaussianAGRS.agrsLevel d σ ρ μ k < GaussianAGRS.densityPeak d σ ρ μ ∧ 0 < GaussianAGRS.agrsSurvival d σ ρ μ (k + 1) ∧ 0 < ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ μ₂ (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal ∧ ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ μ₂ (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal < ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ μ₁ (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ∧ ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.superlevelSet d σ ρ μ₁ (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ≤ GaussianAGRS.refMass d σ ρ k) ∧ (∃ (Rtilde : (Fin d → ℝ) → ℕ → ℝ) (Bball : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsBorelFamily d Bball ∧ (∀ (k : ℕ), 2 ≤ k → Continuous fun (μ : Fin d → ℝ) => Rtilde μ k) ∧ ∀ (μ : Fin d → ℝ), Bball μ 1 = Set.univ ∧ GaussianAGRS.IsCoveringEqualMass d σ ρ μ (Bball μ) ∧ (∀ (j : ℕ), 1 ≤ j → 0 < Rtilde μ (j + 1) ∧ Bball μ (j + 1) = GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) (Rtilde μ (j + 1)) ∧ ∀ (R : ℝ), 0 < R → ((GaussianAGRS.proposalMeasure d σ ρ) (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) R)).toReal = GaussianAGRS.refMass d σ ρ j → R = Rtilde μ (j + 1)) ∧ (∀ (j : ℕ), Bball μ (j + 2) ⊂ Bball μ (j + 1)) ∧ (μ ≠ 0 → ∀ (j : ℕ), 1 ≤ j → GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊂ Bball μ (j + 1))) ∧ (∃ (c : (Fin 1 → ℝ) → ℕ → ℝ) (Bcdf : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 Bcdf ∧ (∀ (j : ℕ), Continuous fun (μ : Fin 1 → ℝ) => c μ (j + 1)) ∧ ∀ (μ : Fin 1 → ℝ), c μ 1 = 0 ∧ (∀ (j : ℕ), c 0 (j + 1) = 0) ∧ (∀ (j : ℕ), 1 ≤ j → ∀ y ∈ GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j), c μ (j + 1) + GaussianAGRS.proposalCDF1D σ ρ (y 0) ∈ Set.Ioo 0 1) ∧ (∀ (j : ℕ), Bcdf μ (j + 1) = GaussianAGRS.shiftedCDFSet σ ρ (c μ (j + 1)) (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j))) ∧ GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧ ∀ (j : ℕ), Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1)) ∧ ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → (GaussianAGRS.agrsLaw d σ ρ B) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω < ⊤} = 1 ∧ (∀ (j : ℕ), ((GaussianAGRS.agrsLaw d σ ρ B) {ω : ℕ → (Fin d → ℝ) × ℝ | ↑(j + 1) ≤ GaussianAGRS.stopTime d σ ρ μ B ω}).toReal = GaussianAGRS.agrsSurvival d σ ρ μ (j + 1)) ∧ ∀ (A : Set (Fin d → ℝ)), MeasurableSet A → (GaussianAGRS.agrsLaw d σ ρ B) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.outputX d σ ρ μ B ω ∈ A} = (GaussianAGRS.targetMeasure d μ ρ) A",
+      "statement_sha256": "b06ac406dfece1c247be388a98371f136663538b32fa9079090fb4d767cfecfa",
+      "statement_typed": "∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → (∀ (μ₁ μ₂ : Fin d → ℝ), GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ → ContDiffOn ℝ ⊤ (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧ StrictMonoOn (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧ StrictConvexOn ℝ (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) ∧ ∀ x ∈ Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁), 0 < deriv (deriv (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)) x) ∧ ((∀ (k : ℕ), GaussianAGRS.refLevel d σ ρ k < GaussianAGRS.refLevel d σ ρ (k + 1) ∧ GaussianAGRS.refLevel d σ ρ (k + 1) < GaussianAGRS.densityPeak d σ ρ 0 ∧ 0 < GaussianAGRS.refMass d σ ρ (k + 1) ∧ GaussianAGRS.refMass d σ ρ (k + 1) < GaussianAGRS.refMass d σ ρ k ∧ 0 < GaussianAGRS.agrsSurvival d σ ρ 0 (k + 1)) ∧ ∀ (k : ℕ) (μ μ₁ μ₂ : Fin d → ℝ), 1 ≤ k → GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ → 0 < GaussianAGRS.agrsLevel d σ ρ μ k ∧ GaussianAGRS.agrsLevel d σ ρ μ k < GaussianAGRS.densityPeak d σ ρ μ ∧ 0 < GaussianAGRS.agrsSurvival d σ ρ μ (k + 1) ∧ 0 < ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ₂ (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal ∧ ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ₂ (GaussianAGRS.agrsLevel d σ ρ μ₂ k))).toReal < ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ₁ (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ∧ ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.superlevelSet d σ ρ μ₁ (GaussianAGRS.agrsLevel d σ ρ μ₁ k))).toReal ≤ GaussianAGRS.refMass d σ ρ k) ∧ (∃ (Rtilde : (Fin d → ℝ) → ℕ → ℝ) (Bball : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsBorelFamily d Bball ∧ (∀ (k : ℕ), 2 ≤ k → Continuous fun (μ : Fin d → ℝ) => Rtilde μ k) ∧ ∀ (μ : Fin d → ℝ), Bball μ 1 = Set.univ ∧ GaussianAGRS.IsCoveringEqualMass d σ ρ μ (Bball μ) ∧ (∀ (j : ℕ), 1 ≤ j → 0 < Rtilde μ (j + 1) ∧ Bball μ (j + 1) = GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) (Rtilde μ (j + 1)) ∧ ∀ (R : ℝ), 0 < R → ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter σ ρ μ) R)).toReal = GaussianAGRS.refMass d σ ρ j → R = Rtilde μ (j + 1)) ∧ (∀ (j : ℕ), Bball μ (j + 2) ⊂ Bball μ (j + 1)) ∧ (μ ≠ 0 → ∀ (j : ℕ), 1 ≤ j → GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊂ Bball μ (j + 1))) ∧ (∃ (c : (Fin 1 → ℝ) → ℕ → ℝ) (Bcdf : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 Bcdf ∧ (∀ (j : ℕ), Continuous fun (μ : Fin 1 → ℝ) => c μ (j + 1)) ∧ ∀ (μ : Fin 1 → ℝ), c μ 1 = 0 ∧ (∀ (j : ℕ), c 0 (j + 1) = 0) ∧ (∀ (j : ℕ), 1 ≤ j → ∀ y ∈ GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j), c μ (j + 1) + GaussianAGRS.proposalCDF1D σ ρ (y 0) ∈ Set.Ioo 0 1) ∧ (∀ (j : ℕ), Bcdf μ (j + 1) = GaussianAGRS.shiftedCDFSet σ ρ (c μ (j + 1)) (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j))) ∧ GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧ ∀ (j : ℕ), Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1)) ∧ ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → (GaussianAGRS.agrsLaw d σ ρ B : Set (ℕ → (Fin d → ℝ) × ℝ) → ENNReal) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.stopTime d σ ρ μ B ω < ⊤} = 1 ∧ (∀ (j : ℕ), ((GaussianAGRS.agrsLaw d σ ρ B : Set (ℕ → (Fin d → ℝ) × ℝ) → ENNReal) {ω : ℕ → (Fin d → ℝ) × ℝ | (↑(j + 1) : ℕ∞) ≤ GaussianAGRS.stopTime d σ ρ μ B ω}).toReal = GaussianAGRS.agrsSurvival d σ ρ μ (j + 1)) ∧ ∀ (A : Set (Fin d → ℝ)), MeasurableSet A → (GaussianAGRS.agrsLaw d σ ρ B : Set (ℕ → (Fin d → ℝ) × ℝ) → ENNReal) {ω : ℕ → (Fin d → ℝ) × ℝ | GaussianAGRS.outputX d σ ρ μ B ω ∈ A} = (GaussianAGRS.targetMeasure d μ ρ : Set (Fin d → ℝ) → ENNReal) A"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "statement": "∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ((∀ (k : ℕ), 1 ≤ k → GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k) = GaussianAGRS.closedBallE 0 (GaussianAGRS.proposalStd σ ρ * GaussianAGRS.refNormRadius d σ ρ k)) ∧ GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 = ↑d / GaussianAGRS.snrRatio σ ρ * Real.log (1 + GaussianAGRS.snrRatio σ ρ) ∧ GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 < ↑d ∧ (∀ (k : ℕ), 1 ≤ k → GaussianAGRS.refNormRadius d σ ρ (k + 1) ^ 2 < ↑d / (↑d + 2) * GaussianAGRS.refNormRadius d σ ρ k ^ 2) ∧ (∀ (j : ℕ), GaussianAGRS.refMass d σ ρ (j + 1) < GaussianAGRS.ballConst d * (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ (↑d / 2) * Real.exp (-GaussianAGRS.gammaRate d * ↑j) ∧ GaussianAGRS.ballConst d * (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ (↑d / 2) * Real.exp (-GaussianAGRS.gammaRate d * ↑j) < GaussianAGRS.ballConst d * Real.exp (-GaussianAGRS.gammaRate d * ↑j)) ∧ ∃ (Cstar : ℝ), 0 < Cstar ∧ ∀ (σ' ρ' : ℝ), 0 < σ' → 0 < ρ' → GaussianAGRS.snrRatio σ' ρ' = GaussianAGRS.snrRatio σ ρ → Filter.Tendsto (fun (k : ℕ) => Real.exp (GaussianAGRS.gammaRate d * ↑k) * GaussianAGRS.refMass d σ' ρ' k) Filter.atTop (nhds Cstar)) ∧ ((∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → GaussianAGRS.expectedRuntime d σ ρ μ B ≤ 1 / GaussianAGRS.gammaRate d * GaussianAGRS.klGauss d σ ρ μ + 3 + (1 + Real.exp (-1) + max (Real.log (GaussianAGRS.ballConst d)) 0) / GaussianAGRS.gammaRate d) ∧ (∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ 2 / Real.log 3 * GaussianAGRS.klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧ (∀ (D₀ : ℝ), 0 < D₀ → ∃ (C : ℝ), 0 < C ∧ ∀ (σ' ρ' : ℝ), 0 < σ' → 0 < ρ' → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ' ρ' μ B → D₀ ≤ GaussianAGRS.klGauss 1 σ' ρ' μ → GaussianAGRS.expectedRuntime 1 σ' ρ' μ B ≤ C * GaussianAGRS.klGauss 1 σ' ρ' μ) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ C * GaussianAGRS.klGauss 1 σ ρ μ) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (M : ℝ), ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → M ≤ GaussianAGRS.normSq μ → |GaussianAGRS.expectedRuntime d σ ρ μ B / GaussianAGRS.klGauss d σ ρ μ - 1 / GaussianAGRS.gammaRate d| < ε) ∧ (StrictAnti fun (n : ℕ) => 1 / GaussianAGRS.gammaRate (n + 1)) ∧ 1 / GaussianAGRS.gammaRate 1 = 2 / Real.log 3 ∧ Filter.Tendsto (fun (n : ℕ) => 1 / GaussianAGRS.gammaRate (n + 1)) Filter.atTop (nhds 1)",
+      "statement_sha256": "cac8a48b0cfb35994f2c06beb5c4339053c25448f22afe77acdbf76351e627a1",
+      "statement_typed": "∀ (d : ℕ), 1 ≤ d → ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ((∀ (k : ℕ), 1 ≤ k → GaussianAGRS.superlevelSet d σ ρ 0 (GaussianAGRS.refLevel d σ ρ k) = GaussianAGRS.closedBallE 0 (GaussianAGRS.proposalStd σ ρ * GaussianAGRS.refNormRadius d σ ρ k)) ∧ GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 = (↑d : ℝ) / GaussianAGRS.snrRatio σ ρ * Real.log (1 + GaussianAGRS.snrRatio σ ρ) ∧ GaussianAGRS.refNormRadius d σ ρ 1 ^ 2 < (↑d : ℝ) ∧ (∀ (k : ℕ), 1 ≤ k → GaussianAGRS.refNormRadius d σ ρ (k + 1) ^ 2 < (↑d : ℝ) / ((↑d : ℝ) + 2) * GaussianAGRS.refNormRadius d σ ρ k ^ 2) ∧ (∀ (j : ℕ), GaussianAGRS.refMass d σ ρ (j + 1) < GaussianAGRS.ballConst d * (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ ((↑d : ℝ) / 2) * Real.exp (-GaussianAGRS.gammaRate d * (↑j : ℝ)) ∧ GaussianAGRS.ballConst d * (Real.log (1 + GaussianAGRS.snrRatio σ ρ) / GaussianAGRS.snrRatio σ ρ) ^ ((↑d : ℝ) / 2) * Real.exp (-GaussianAGRS.gammaRate d * (↑j : ℝ)) < GaussianAGRS.ballConst d * Real.exp (-GaussianAGRS.gammaRate d * (↑j : ℝ))) ∧ ∃ (Cstar : ℝ), 0 < Cstar ∧ ∀ (σ' ρ' : ℝ), 0 < σ' → 0 < ρ' → GaussianAGRS.snrRatio σ' ρ' = GaussianAGRS.snrRatio σ ρ → Filter.Tendsto (fun (k : ℕ) => Real.exp (GaussianAGRS.gammaRate d * (↑k : ℝ)) * GaussianAGRS.refMass d σ' ρ' k) Filter.atTop (nhds Cstar)) ∧ ((∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → GaussianAGRS.expectedRuntime d σ ρ μ B ≤ 1 / GaussianAGRS.gammaRate d * GaussianAGRS.klGauss d σ ρ μ + 3 + (1 + Real.exp (-1) + max (Real.log (GaussianAGRS.ballConst d)) 0) / GaussianAGRS.gammaRate d) ∧ (∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ 2 / Real.log 3 * GaussianAGRS.klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧ (∀ (D₀ : ℝ), 0 < D₀ → ∃ (C : ℝ), 0 < C ∧ ∀ (σ' ρ' : ℝ), 0 < σ' → 0 < ρ' → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ' ρ' μ B → D₀ ≤ GaussianAGRS.klGauss 1 σ' ρ' μ → GaussianAGRS.expectedRuntime 1 σ' ρ' μ B ≤ C * GaussianAGRS.klGauss 1 σ' ρ' μ) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ C * GaussianAGRS.klGauss 1 σ ρ μ) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (M : ℝ), ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), GaussianAGRS.IsCoveringEqualMass d σ ρ μ B → M ≤ GaussianAGRS.normSq μ → |GaussianAGRS.expectedRuntime d σ ρ μ B / GaussianAGRS.klGauss d σ ρ μ - 1 / GaussianAGRS.gammaRate d| < ε) ∧ (StrictAnti fun (n : ℕ) => 1 / GaussianAGRS.gammaRate (n + 1)) ∧ 1 / GaussianAGRS.gammaRate 1 = 2 / Real.log 3 ∧ Filter.Tendsto (fun (n : ℕ) => 1 / GaussianAGRS.gammaRate (n + 1)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "GaussianAGRS.theorem_3_iterated_log_law",
+      "statement": "(∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) - 2 ≤ ↑(GaussianAGRS.crossoverIndex σ ρ) ∧ ↑(GaussianAGRS.crossoverIndex σ ρ) ≤ ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) + 1) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) + GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) - 16 < GaussianAGRS.expectedRuntime 1 σ ρ μ B ∧ GaussianAGRS.expectedRuntime 1 σ ρ μ B < ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) + GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 7) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → MeasureTheory.Integrable (fun (μ : Fin 1 → ℝ) => GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ)) (GaussianAGRS.priorMeasure 1 σ) ∧ ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) - 16 < ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) + 8) ∧ (∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)), (∀ (n : ℕ), 0 < σ n ∧ 0 < ρ n ∧ GaussianAGRS.IsCoveringEqualMass 1 (σ n) (ρ n) (μ n) (B n)) → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop Filter.atTop → (∀ (θ : ℝ), 0 ≤ θ → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.normSq (μ n) / ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n))))) Filter.atTop (nhds θ) → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) / GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop (nhds (2 / Real.log 3 * (θ / (1 + θ))))) ∧ (Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.normSq (μ n) / ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n))))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) / GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop (nhds (2 / Real.log 3)))) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B → GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0 ≤ (GaussianAGRS.expectedRuntime 1 σ ρ 0 B - 1) / GaussianAGRS.klGauss 1 σ ρ 0) ∧ (Filter.Tendsto (fun (t : ℝ) => (1 - t) * (GaussianAGRS.agrsSurvival 1 (√(1 - t ^ 2)) t 0 2 / GaussianAGRS.klGauss 1 (√(1 - t ^ 2)) t 0)) (nhdsWithin 1 (Set.Iio 1)) (nhds √(2 / (Real.pi * Real.exp 1))) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (δ : ℝ), 0 < δ ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → 1 - δ < GaussianAGRS.noiseRatio σ ρ → |(1 - GaussianAGRS.noiseRatio σ ρ) * (GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0) - √(2 / (Real.pi * Real.exp 1))| < ε) ∧ ∀ (C : ℝ), ∃ (σ : ℝ) (ρ : ℝ), 0 < σ ∧ 0 < ρ ∧ ∀ (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B → 1 + C * GaussianAGRS.klGauss 1 σ ρ 0 < GaussianAGRS.expectedRuntime 1 σ ρ 0 B",
+      "statement_sha256": "0cd8ecd93103456c1d02ba94b359967cce88ae4f531978b183384f8efc1329ea",
+      "statement_typed": "(∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → (↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) : ℤ) - 2 ≤ (↑(GaussianAGRS.crossoverIndex σ ρ) : ℤ) ∧ (↑(GaussianAGRS.crossoverIndex σ ρ) : ℤ) ≤ (↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) : ℤ) + 1) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat : ℝ)) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ (↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) : ℝ) + GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) - 16 < GaussianAGRS.expectedRuntime 1 σ ρ μ B ∧ GaussianAGRS.expectedRuntime 1 σ ρ μ B < (↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) : ℝ) + GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 7) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → MeasureTheory.Integrable (fun (μ : Fin 1 → ℝ) => GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ)) (GaussianAGRS.priorMeasure 1 σ) ∧ (↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) : ℝ) - 16 < ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < (↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) : ℝ) + 8) ∧ (∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)), (∀ (n : ℕ), 0 < σ n ∧ 0 < ρ n ∧ GaussianAGRS.IsCoveringEqualMass 1 (σ n) (ρ n) (μ n) (B n)) → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop Filter.atTop → (∀ (θ : ℝ), 0 ≤ θ → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.normSq (μ n) / ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n))))) Filter.atTop (nhds θ) → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) / GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop (nhds (2 / Real.log 3 * (θ / (1 + θ))))) ∧ (Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.normSq (μ n) / ((σ n ^ 2 + ρ n ^ 2) * (2 * Real.log (1 / GaussianAGRS.noiseRatio (σ n) (ρ n))))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => GaussianAGRS.expectedRuntime 1 (σ n) (ρ n) (μ n) (B n) / GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop (nhds (2 / Real.log 3)))) ∧ (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B → GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0 ≤ (GaussianAGRS.expectedRuntime 1 σ ρ 0 B - 1) / GaussianAGRS.klGauss 1 σ ρ 0) ∧ (Filter.Tendsto (fun (t : ℝ) => (1 - t) * (GaussianAGRS.agrsSurvival 1 (√(1 - t ^ 2)) t 0 2 / GaussianAGRS.klGauss 1 (√(1 - t ^ 2)) t 0)) (nhdsWithin 1 (Set.Iio 1)) (nhds √(2 / (Real.pi * Real.exp 1))) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (δ : ℝ), 0 < δ ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → 1 - δ < GaussianAGRS.noiseRatio σ ρ → |(1 - GaussianAGRS.noiseRatio σ ρ) * (GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0) - √(2 / (Real.pi * Real.exp 1))| < ε) ∧ ∀ (C : ℝ), ∃ (σ : ℝ) (ρ : ℝ), 0 < σ ∧ 0 < ρ ∧ ∀ (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B → 1 + C * GaussianAGRS.klGauss 1 σ ρ 0 < GaussianAGRS.expectedRuntime 1 σ ρ 0 B"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "statement": "((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => max (↑(GaussianAGRS.crossoverIndex σ ρ) - ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat) 0) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => max (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)) 0) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), max (↑(GaussianAGRS.crossoverIndex σ ρ) - ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat) 0 ∂GaussianAGRS.agrsLaw 1 σ ρ B < 6 ∧ ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), max (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)) 0 ∂GaussianAGRS.agrsLaw 1 σ ρ B < GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 56 / 10) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → (∀ (μ : Fin 1 → ℝ), MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)|) (GaussianAGRS.agrsLaw 1 σ ρ (B μ))) ∧ MeasureTheory.Integrable (fun (μ : Fin 1 → ℝ) => ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ)) (GaussianAGRS.priorMeasure 1 σ) ∧ ∫ (μ : Fin 1 → ℝ), ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), |↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat - ↑(GaussianAGRS.crossoverIndex σ ρ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < 126 / 10) ∧\n  ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → GaussianAGRS.margEntropyK 1 σ ρ B < 43 / 10) ∧ ∀ (BFam : ℝ → ℝ → (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → GaussianAGRS.IsBorelFamily 1 (BFam σ ρ) ∧ ∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (BFam σ ρ μ)) → sSup {h : ℝ | ∃ (σ : ℝ) (ρ : ℝ), 0 < σ ∧ 0 < ρ ∧ h = GaussianAGRS.margEntropyK 1 σ ρ (BFam σ ρ)} < 43 / 10) ∧\n    (∀ (d : ℕ),\n        1 ≤ d →\n          ∀ (σ ρ : ℝ),\n            0 < σ →\n              0 < ρ →\n                (∀ (μ₀ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),\n                    GaussianAGRS.IsCoveringEqualMass d σ ρ μ₀ B →\n                      (∀ (j : ℕ), 0 < GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1)) ∧\n                        (∀ᵐ (ω : ℕ → (Fin d → ℝ) × ℝ) ∂GaussianAGRS.agrsLaw d σ ρ B, ∃ (j : ℕ), GaussianAGRS.stopTime d σ ρ μ₀ B ω = ↑(j + 1) ∧ GaussianAGRS.algoLevel d σ ρ μ₀ B j < GaussianAGRS.densityRatio σ ρ μ₀ (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∧ GaussianAGRS.outputX d σ ρ μ₀ B ω ∈ B (j + 1) ∧ GaussianAGRS.algoSurvival d σ ρ μ₀ B (j + 1) ∈ Set.Ioc 0 1 ∧ GaussianAGRS.acceptProb d σ ρ μ₀ B (j + 1) (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∈ Set.Ioc 0 1) ∧\n                          (Summable fun (j : ℕ) =>\n                              have p := GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1);\n                              if p ≤ 0 then 0 else -p * Real.log p) ∧\n                            MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log ((GaussianAGRS.proposalMeasure d σ ρ) (B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat)).toReal) (GaussianAGRS.agrsLaw d σ ρ B) ∧ (Summable fun (j : ℕ) => GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1) * GaussianAGRS.klMeasures (GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1)) (GaussianAGRS.targetMeasure d μ₀ ρ)) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log (GaussianAGRS.algoSurvival d σ ρ μ₀ B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat)) (GaussianAGRS.agrsLaw d σ ρ B) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log (GaussianAGRS.acceptProb d σ ρ μ₀ B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat (GaussianAGRS.outputX d σ ρ μ₀ B ω))) (GaussianAGRS.agrsLaw d σ ρ B) ∧ 0 ≤ GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B ∧ 0 < GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B ∧ 0 < GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B ∧ GaussianAGRS.condEntropyK d σ ρ μ₀ B + GaussianAGRS.expectedNegLogMass d σ ρ μ₀ B - GaussianAGRS.klGauss d σ ρ μ₀ = GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B + GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B + GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B) ∧\n                  ∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),\n                    GaussianAGRS.IsBorelFamily d B →\n                      (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →\n                        (Summable fun (j : ℕ) =>\n                            have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n                            if p ≤ 0 then 0 else -p * Real.log p) ∧\n                          MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧\n                            MeasureTheory.Integrable\n                                (fun (μ : Fin d → ℝ) =>\n                                  ∑' (j : ℕ),\n                                    have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);\n                                    have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n                                    if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))\n                                (GaussianAGRS.priorMeasure d σ) ∧\n                              MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ 0 ≤ GaussianAGRS.mutualInfoKMu d σ ρ B ∧ 0 ≤ ∫ (μ : Fin d → ℝ), GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ 0 < ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ 0 < ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ GaussianAGRS.margEntropyK d σ ρ B + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ - GaussianAGRS.mutualInfo d σ ρ = GaussianAGRS.mutualInfoKMu d σ ρ B + ∫ (μ : Fin d → ℝ), GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ) ∧\n      (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.klGauss 1 σ ρ μ - 22 / 10 < GaussianAGRS.expectedNegLogMass 1 σ ρ μ B ∧ GaussianAGRS.expectedNegLogMass 1 σ ρ μ B < GaussianAGRS.klGauss 1 σ ρ μ + 55 / 10) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → GaussianAGRS.mutualInfo 1 σ ρ - 22 / 10 < ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < GaussianAGRS.mutualInfo 1 σ ρ + 55 / 10 ∧ GaussianAGRS.mutualInfo 1 σ ρ < GaussianAGRS.margEntropyK 1 σ ρ B + ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ GaussianAGRS.margEntropyK 1 σ ρ B + ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < GaussianAGRS.mutualInfo 1 σ ρ + 98 / 10",
+      "statement_sha256": "445912d5d4698f568a53a094534fdf6074ce23a64c549b40e02761a849a0c4a6",
+      "statement_typed": "((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => max ((↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ) - (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat : ℝ)) 0) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => max ((↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat : ℝ) - (↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ)) 0) (GaussianAGRS.agrsLaw 1 σ ρ B) ∧ ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), max ((↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ) - (↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat : ℝ)) 0 ∂GaussianAGRS.agrsLaw 1 σ ρ B < 6 ∧ ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), max ((↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat : ℝ) - (↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ)) 0 ∂GaussianAGRS.agrsLaw 1 σ ρ B < GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 56 / 10) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → (∀ (μ : Fin 1 → ℝ), MeasureTheory.Integrable (fun (ω : ℕ → (Fin 1 → ℝ) × ℝ) => |(↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat : ℝ) - (↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ)|) (GaussianAGRS.agrsLaw 1 σ ρ (B μ))) ∧ MeasureTheory.Integrable (fun (μ : Fin 1 → ℝ) => ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), |(↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat : ℝ) - (↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ)) (GaussianAGRS.priorMeasure 1 σ) ∧ ∫ (μ : Fin 1 → ℝ), ∫ (ω : ℕ → (Fin 1 → ℝ) × ℝ), |(↑(GaussianAGRS.stopTime 1 σ ρ μ (B μ) ω).toNat : ℝ) - (↑(GaussianAGRS.crossoverIndex σ ρ) : ℝ)| ∂GaussianAGRS.agrsLaw 1 σ ρ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < 126 / 10) ∧\n  ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → GaussianAGRS.margEntropyK 1 σ ρ B < 43 / 10) ∧ ∀ (BFam : ℝ → ℝ → (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → GaussianAGRS.IsBorelFamily 1 (BFam σ ρ) ∧ ∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (BFam σ ρ μ)) → sSup {h : ℝ | ∃ (σ : ℝ) (ρ : ℝ), 0 < σ ∧ 0 < ρ ∧ h = GaussianAGRS.margEntropyK 1 σ ρ (BFam σ ρ)} < 43 / 10) ∧\n    (∀ (d : ℕ),\n        1 ≤ d →\n          ∀ (σ ρ : ℝ),\n            0 < σ →\n              0 < ρ →\n                (∀ (μ₀ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),\n                    GaussianAGRS.IsCoveringEqualMass d σ ρ μ₀ B →\n                      (∀ (j : ℕ), 0 < GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1)) ∧\n                        (∀ᵐ (ω : ℕ → (Fin d → ℝ) × ℝ) ∂GaussianAGRS.agrsLaw d σ ρ B, ∃ (j : ℕ), GaussianAGRS.stopTime d σ ρ μ₀ B ω = (↑(j + 1) : ℕ∞) ∧ GaussianAGRS.algoLevel d σ ρ μ₀ B j < GaussianAGRS.densityRatio σ ρ μ₀ (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∧ GaussianAGRS.outputX d σ ρ μ₀ B ω ∈ B (j + 1) ∧ GaussianAGRS.algoSurvival d σ ρ μ₀ B (j + 1) ∈ Set.Ioc 0 1 ∧ GaussianAGRS.acceptProb d σ ρ μ₀ B (j + 1) (GaussianAGRS.outputX d σ ρ μ₀ B ω) ∈ Set.Ioc 0 1) ∧\n                          (Summable fun (j : ℕ) =>\n                              have p := GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1);\n                              if p ≤ 0 then 0 else -p * Real.log p) ∧\n                            MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log ((GaussianAGRS.proposalMeasure d σ ρ : Set (Fin d → ℝ) → ENNReal) (B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat)).toReal) (GaussianAGRS.agrsLaw d σ ρ B) ∧ (Summable fun (j : ℕ) => GaussianAGRS.pmfK d σ ρ μ₀ B (j + 1) * GaussianAGRS.klMeasures (GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1)) (GaussianAGRS.targetMeasure d μ₀ ρ)) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log (GaussianAGRS.algoSurvival d σ ρ μ₀ B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat)) (GaussianAGRS.agrsLaw d σ ρ B) ∧ MeasureTheory.Integrable (fun (ω : ℕ → (Fin d → ℝ) × ℝ) => -Real.log (GaussianAGRS.acceptProb d σ ρ μ₀ B (GaussianAGRS.stopTime d σ ρ μ₀ B ω).toNat (GaussianAGRS.outputX d σ ρ μ₀ B ω))) (GaussianAGRS.agrsLaw d σ ρ B) ∧ 0 ≤ GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B ∧ 0 < GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B ∧ 0 < GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B ∧ GaussianAGRS.condEntropyK d σ ρ μ₀ B + GaussianAGRS.expectedNegLogMass d σ ρ μ₀ B - GaussianAGRS.klGauss d σ ρ μ₀ = GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B + GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B + GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B) ∧\n                  ∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),\n                    GaussianAGRS.IsBorelFamily d B →\n                      (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →\n                        (Summable fun (j : ℕ) =>\n                            have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n                            if p ≤ 0 then 0 else -p * Real.log p) ∧\n                          MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧\n                            MeasureTheory.Integrable\n                                (fun (μ : Fin d → ℝ) =>\n                                  ∑' (j : ℕ),\n                                    have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);\n                                    have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);\n                                    if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))\n                                (GaussianAGRS.priorMeasure d σ) ∧\n                              MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ MeasureTheory.Integrable (fun (μ : Fin d → ℝ) => GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ)) (GaussianAGRS.priorMeasure d σ) ∧ 0 ≤ GaussianAGRS.mutualInfoKMu d σ ρ B ∧ 0 ≤ ∫ (μ : Fin d → ℝ), GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ 0 < ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ 0 < ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧ GaussianAGRS.margEntropyK d σ ρ B + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ - GaussianAGRS.mutualInfo d σ ρ = GaussianAGRS.mutualInfoKMu d σ ρ B + ∫ (μ : Fin d → ℝ), GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ + ∫ (μ : Fin d → ℝ), GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ) ∧\n      (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B → GaussianAGRS.klGauss 1 σ ρ μ - 22 / 10 < GaussianAGRS.expectedNegLogMass 1 σ ρ μ B ∧ GaussianAGRS.expectedNegLogMass 1 σ ρ μ B < GaussianAGRS.klGauss 1 σ ρ μ + 55 / 10) ∧ ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)), GaussianAGRS.IsBorelFamily 1 B → (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) → GaussianAGRS.mutualInfo 1 σ ρ - 22 / 10 < ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < GaussianAGRS.mutualInfo 1 σ ρ + 55 / 10 ∧ GaussianAGRS.mutualInfo 1 σ ρ < GaussianAGRS.margEntropyK 1 σ ρ B + ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧ GaussianAGRS.margEntropyK 1 σ ρ B + ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ < GaussianAGRS.mutualInfo 1 σ ρ + 98 / 10"
+    }
+  ]
+}
