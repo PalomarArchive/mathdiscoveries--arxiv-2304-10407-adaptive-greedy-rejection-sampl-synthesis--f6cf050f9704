@@ -14,7 +14,7 @@
       "path": "GaussianAGRS/fidelity.json",
       "source_sha256": "b8b2ab35c6a63c849d73716320ccb2ec3a344a03273f391a721d2e5d11295966",
       "source_lines": 1186,
-      "reader_sha256": "dd8190a09321a6b8368cf43481ca85f136879ed49ae0ac1476d2b9447a83f66b",
+      "reader_sha256": "3b4006fc15eeb4be5716a5a8a7ff3db60f91bba4b203d489645ccb5161cc9191",
       "reader_lines": 1157,
       "summary": "standalone reader metadata export"
     },
@@ -30,7 +30,7 @@
       "path": "README.md",
       "source_sha256": "c7c72a3f4ef9e266d1ac612a83893012e4664da94b55f4ecb4c8f94edd678479",
       "source_lines": 86,
-      "reader_sha256": "ffbb3cba96f7364666f7512d064564a476ff20ee3b3e9b24327be7023ed017e6",
+      "reader_sha256": "865d701492736e6b3a7b34e87a3be5823e21fa517be34840ff7582b6a449f257",
       "reader_lines": 88,
       "summary": "reader checksum note added"
     },
