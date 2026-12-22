@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
-  description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of Gergely Flamich and Lucas Theis for one-dimensional exact-mass Gaussian Adaptive Greedy Rejection Sampling (arXiv:2304.10407v1, IEEE ISIT 2023) and extending the theory to all dimensions d >= 1. C1 and L5-L6 prove the spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, explicit nested equal-mass spherical bounds in R^d and 1D shifted-CDF bounds, and exact sampling. C2 proves geometric contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds, and sharp slope 1/gamma_d. C3 and L7-L8 prove post-crossover mass bounds, exact accepted-layer coupling, the uniform 1D iterated-logarithm runtime law with explicit integrability, ratio classification, and the small-KL barrier. C4 proves uniform L^1 concentration with explicit integrability, marginal index entropy sup H[K] < 4.3 nats, the exact four-term excess decomposition in all d >= 1, and sharpened 1D ideal bound-mass cost bounds. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian Adaptive Greedy Rejection Sampling (AGRS) across all dimensions d >= 1, addressing the two Sections IV-V questions of Flamich and Theis (arXiv:2304.10407v1, IEEE ISIT 2023). C1 and L5-L6 prove smooth spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, nested equal-mass spherical bounds in R^d, existence of continuous covering equal-mass 1D shifted-CDF bounds (midpoint witness in library proof), and exact sampling. C2 proves contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds (uniform multiplicative KL bounds on {D_KL >= D_0} and at fixed (sigma, rho)), and sharp slope 1/gamma_d. C3 and L7-L8 prove the uniform 1D iterated-log runtime law and the small-KL obstruction ruling out a uniform 1 + C D_KL bound. C4 proves uniform L^1 concentration, sup H[K] < 4.3 nats, three-term fixed-mean and four-term Gaussian-prior excess decompositions, and 1D cost bounds. https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25517408"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) resolving both open problems of arXiv:2304.10407v1 for 1D exact-mass Gaussian AGRS and establishing the multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and four-term excess decomposition. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis."
+    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian AGRS addressing the Sections IV-V coverage and runtime questions of arXiv:2304.10407v1 (existence of continuous covering 1D shifted-CDF bounds in C1(4), global affine and cutoff-uniform multiplicative KL bounds in C2(2), and small-KL obstruction to 1 + C D_KL in C3(4)), together with multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and fixed-mean three-term / Gaussian-prior four-term excess decompositions. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis."
   - title: "Adaptive Greedy Rejection Sampling"
     authors:
       - "Gergely Flamich"
@@ -31,9 +31,9 @@ sources:
     id: "https://arxiv.org/abs/2304.10407"
     type: paper
     location: "arXiv:2304.10407v1 (2023), IEEE International Symposium on Information Theory (ISIT 2023), Sections IV-V"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Primary open-access source introducing Adaptive Greedy Rejection Sampling (Algorithm 1), proposing the 1D shifted-CDF Gaussian AGRS variant, and posing both open problems (correctness/coverage of shifted-CDF bounds and O(D_KL[Q || P]) runtime) resolved unconditionally here for exact-mass Gaussian AGRS."
+    note: "Primary open-access source introducing Adaptive Greedy Rejection Sampling (Algorithm 1), proposing the 1D shifted-CDF Gaussian AGRS variant, and posing two open questions in Sections IV-V on (i) coverage/correctness of shifted-CDF bounds and (ii) O(D_KL[Q || P]) runtime. This exact-mass Gaussian specialization adapts Algorithm 1 and proves existence of continuous covering 1D shifted-CDF bounds (C1(4), midpoint witness in the library proof), exact sampling (C1(5)), global affine and cutoff-uniform multiplicative KL bounds (C2(2)), and the small-KL obstruction ruling out a uniform 1 + C D_KL bound (C3(4))."
   - title: "Communication Requirements for Generating Correlated Random Variables"
     authors:
       - "P. Cuff"
@@ -430,9 +430,9 @@ alignment:
     - name: "theorem_4_entropy_and_excess_decomposition"
       informal: "Explicit inner/outer integrability and uniform 1D L^1 concentration of K around J(t), uniform marginal Shannon entropy bound sup_{sigma, rho > 0} H[K] < 4.3 nats, exact three-term fixed-mean excess decomposition (subtracting pointwise KL divergence D_KL[Q_mu || P]) and exact four-term Gaussian-prior excess decomposition (subtracting channel mutual information I[X; mu] and adding I(K; mu)) in every dimension d >= 1 with explicit summability and integrability, and sharpened 1D ideal bound-mass cost bounds yielding I < H[K] + E[-ln P(B_K)] < I + 9.8."
     - name: "lemma_5_spherical_mgf_riccati"
-      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; real-analytic ratio w(x) = x f_2(x)/f_1(x) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
+      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; C^infinity smooth ratio w(x) = x f_2(x)/f_1(x) (with f_2/f_1 smooth on [0, infinity)) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
     - name: "lemma_6_radius_flow_and_concavity"
-      informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing real-analytic bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is real-analytic on (0, infinity) with Phi' > 1 and Phi'' < 0."
+      informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing C^infinity smooth bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is C^infinity smooth on (0, infinity) with Phi' > 1 and Phi'' < 0."
     - name: "lemma_7_post_crossover_mass_bounds"
       informal: "For 1D Gaussian AGRS: strict monotonicity and quadratic lower bound G_t(y)^2 >= (y^2/3)(1 - (2/3) y^2) of the scaled step map G_t; scaled recursion y_{k+1} = G_t(y_k); crossover radius y_{J(t)} in (1/sqrt(2), 2]; and uniform post-crossover mass bounds (3/20) t 3^{-n/2} < w_{J(t)+n} < (8/5) t 3^{-n/2}."
     - name: "lemma_8_coupling_and_level_bounds"

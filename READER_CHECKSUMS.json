@@ -14,7 +14,7 @@
       "path": "GaussianAGRS/fidelity.json",
       "source_sha256": "b8b2ab35c6a63c849d73716320ccb2ec3a344a03273f391a721d2e5d11295966",
       "source_lines": 1186,
-      "reader_sha256": "3b4006fc15eeb4be5716a5a8a7ff3db60f91bba4b203d489645ccb5161cc9191",
+      "reader_sha256": "385993a79d8bf31c0c671182c3424ef8471a3764e71859601319642979364420",
       "reader_lines": 1157,
       "summary": "standalone reader metadata export"
     },
@@ -30,7 +30,7 @@
       "path": "README.md",
       "source_sha256": "c7c72a3f4ef9e266d1ac612a83893012e4664da94b55f4ecb4c8f94edd678479",
       "source_lines": 86,
-      "reader_sha256": "865d701492736e6b3a7b34e87a3be5823e21fa517be34840ff7582b6a449f257",
+      "reader_sha256": "5db4f9e10071eba7608427c932cf2150afe818e5f0f36c253a0e50e9b5fe0314",
       "reader_lines": 88,
       "summary": "reader checksum note added"
     },
@@ -38,7 +38,7 @@
       "path": "formalization.yaml",
       "source_sha256": "ca9ed7ac2c7b48d3113dcb69211ecdede868d8153da59ad4fc9d282af60e2864",
       "source_lines": 441,
-      "reader_sha256": "b9b72171659325c0af7997a5191fcd888e8a147889673982be7ecf34b625937c",
+      "reader_sha256": "3a97cd33a7081d580ed2a800deb8c41af176851fc383d31698be22f04ca42790",
       "reader_lines": 441,
       "summary": "standalone reader metadata export"
     }
